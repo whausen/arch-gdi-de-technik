@@ -16,9 +16,9 @@ Deutschland
 
 Arbeitskreis Architektur der GDI-DE
 
-Version: 4.1.0
+Version: 4.2.0 draft
 
-Datum: 27.11.2025
+Datum: 12.12.2026
 
 Dieses Dokument gibt eine Übersicht über die technischen Aspekte der Architektur der Geodateninfrastruktur Deutschland (GDI-DE). Es verweist u. a. auf Normen, Standards und Spezifikationen sowie detaillierende Dokumente. Als Einführung in die grundlegenden Aspekte der Architektur der GDI-DE dient das Dokument Architektur der GDI-DE – Ziele und Grundlagen.
 
@@ -77,26 +77,24 @@ Die Autorinnen und Autoren danken den vielen Personen und Institutionen, die am 
 <a id="seite-4"></a>
 
 <!-- Originalseite 4 -->
+
 <a id="inhalt"></a>
 
 ## Inhalt
 
 <!-- gdi-toc -->
 
-
 <a id="seite-5"></a>
 
 <!-- Originalseite 5 -->
 
-      <!-- gdi-toc -->
-
+<!-- gdi-toc -->
 
 <a id="seite-6"></a>
 
 <!-- Originalseite 6 -->
 
-    <!-- gdi-toc -->
-
+<!-- gdi-toc -->
 
 <a id="seite-7"></a>
 

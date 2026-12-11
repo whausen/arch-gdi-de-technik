@@ -1,0 +1,93 @@
+{
+  "IT": {
+    "de": "IT",
+    "en": "IT",
+    "fr": "informatique",
+    "speech_de": "I Te",
+    "speech_en": "eye tee",
+    "speech_fr": "i té"
+  },
+  "GDI-DE": {
+    "de": "GDI-DE",
+    "en": "GDI-DE",
+    "fr": "GDI-DE",
+    "speech_de": "Ge De I, De E",
+    "speech_en": "gee dee eye, dee ee",
+    "speech_fr": "gé dé i, dé e"
+  },
+  "OGC": {
+    "speech_de": "O Ge Ce",
+    "speech_en": "oh gee see",
+    "speech_fr": "o gé cé"
+  },
+  "BKG": {
+    "speech_de": "Be Ka Ge",
+    "speech_en": "bee kay gee",
+    "speech_fr": "bé ka gé"
+  },
+  "API": {
+    "speech_de": "A Pe I",
+    "speech_en": "ay pee eye",
+    "speech_fr": "a pé i"
+  },
+  "HTTP": {
+    "speech_de": "Ha Te Te Pe",
+    "speech_en": "aitch tee tee pee",
+    "speech_fr": "ache té té pé"
+  },
+  "HTTPS": {
+    "speech_de": "Ha Te Te Pe Es",
+    "speech_en": "aitch tee tee pee ess",
+    "speech_fr": "ache té té pé esse"
+  },
+  "XML": {
+    "speech_de": "Ix Em El",
+    "speech_en": "ex em el",
+    "speech_fr": "iks em elle"
+  },
+  "WMS": {
+    "speech_de": "We Em Es",
+    "speech_en": "double you em ess",
+    "speech_fr": "double vé em esse"
+  },
+  "WFS": {
+    "speech_de": "We Ef Es",
+    "speech_en": "double you eff ess",
+    "speech_fr": "double vé effe esse"
+  },
+  "RDF": {
+    "speech_de": "Er De Ef",
+    "speech_en": "ar dee eff",
+    "speech_fr": "er dé effe"
+  },
+  "INSPIRE": {
+    "speech_de": "Inspair",
+    "speech_en": "inspire",
+    "speech_fr": "inspaïre"
+  },
+  "Geodateninfrastruktur": {
+    "en": "spatial data infrastructure",
+    "fr": "infrastructure de données géographiques"
+  },
+  "Geodatendienst": {
+    "en": "spatial data service",
+    "fr": "service de données géographiques"
+  },
+  "Suchdienst": {
+    "en": "discovery service",
+    "fr": "service de recherche"
+  },
+  "Darstellungsdienst": {
+    "en": "view service",
+    "fr": "service de consultation"
+  },
+  "Downloaddienst": {
+    "en": "download service",
+    "fr": "service de téléchargement"
+  },
+  "ISO": {
+    "speech_en": "eye so",
+    "speech_fr": "izo",
+    "speech_de": "Iso"
+  }
+}

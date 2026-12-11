@@ -1,0 +1,552 @@
+{
+  "assets/images/seite-12-abbildung-02.png": {
+    "number": 1,
+    "page": 12,
+    "sourceHash": "ee735e59004c0244f3afb4ca64e3dc73ded935f63d3c1edd95623e9169daf9e3",
+    "de": {
+      "caption": "Architekturkonzept der GDI-DE – Übersicht über die Architekturdokumente",
+      "alt": "Architekturkonzept der GDI-DE – Übersicht über die Architekturdokumente",
+      "file": "assets/images/seite-12-abbildung-02.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-01-en.svg",
+      "caption": "GDI-DE architecture concept – overview of the architecture documents",
+      "alt": "Three levels: fundamental architecture documents, technical profiles and conventions, and recommendations for action.",
+      "status": "draft",
+      "labelCount": 9
+    },
+    "fr": {
+      "file": "assets/images/figure-01-fr.svg",
+      "caption": "Concept d’architecture de la GDI-DE – vue d’ensemble des documents d’architecture",
+      "alt": "Trois niveaux : documents d’architecture fondamentaux, profils et conventions techniques, et recommandations opérationnelles.",
+      "status": "draft",
+      "labelCount": 9
+    }
+  },
+  "assets/images/seite-14-abbildung-03.png": {
+    "number": 2,
+    "page": 14,
+    "sourceHash": "21c2f77265bd52f1afd55b3c400ba0db7b4fdf6c6bf9355fef9cdc4d98b97e0a",
+    "de": {
+      "caption": "Notationselemente in einem Zustandsdiagramm",
+      "alt": "Notationselemente in einem Zustandsdiagramm",
+      "file": "assets/images/seite-14-abbildung-03.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-02-en.svg",
+      "caption": "Notation elements in a state diagram",
+      "alt": "State diagram showing initial, composite and history states, transitions, conditions and events.",
+      "status": "draft",
+      "labelCount": 11
+    },
+    "fr": {
+      "file": "assets/images/figure-02-fr.svg",
+      "caption": "Éléments de notation d’un diagramme d’états",
+      "alt": "Diagramme présentant les états initial, composite et historique, les transitions, les conditions et les événements.",
+      "status": "draft",
+      "labelCount": 11
+    }
+  },
+  "assets/images/seite-15-abbildung-04.png": {
+    "number": 3,
+    "page": 15,
+    "sourceHash": "11e8cd5cce2069956e0ee61864cc458d0c41f8d3a89b99778e38c8cff94cf13b",
+    "de": {
+      "caption": "Klassifikation der Standards",
+      "alt": "Klassifikation der Standards",
+      "file": "assets/images/seite-15-abbildung-04.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-03-en.svg",
+      "caption": "Classification of standards",
+      "alt": "State transitions between under observation, fundamental, optional, not listed, phasing out and pending.",
+      "status": "draft",
+      "labelCount": 10
+    },
+    "fr": {
+      "file": "assets/images/figure-03-fr.svg",
+      "caption": "Classification des normes",
+      "alt": "Transitions entre les états sous observation, fondamental, facultatif, non mentionné, en voie d’abandon et en attente.",
+      "status": "draft",
+      "labelCount": 10
+    }
+  },
+  "assets/images/seite-16-abbildung-05.png": {
+    "number": 4,
+    "page": 16,
+    "sourceHash": "873a00a0394dc29f4162dbc1551b8b69183d96db767227dc956f2e717d8b533e",
+    "de": {
+      "caption": "Schematische Darstellung der Architektur der GDI-DE",
+      "alt": "Schematische Darstellung der Architektur der GDI-DE",
+      "file": "assets/images/seite-16-abbildung-05.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-04-en.svg",
+      "caption": "Schematic representation of the GDI-DE architecture",
+      "alt": "National and decentralised components linked over the Internet through standardised interfaces.",
+      "status": "draft",
+      "labelCount": 12
+    },
+    "fr": {
+      "file": "assets/images/figure-04-fr.svg",
+      "caption": "Représentation schématique de l’architecture de la GDI-DE",
+      "alt": "Composants nationaux et décentralisés reliés par Internet via des interfaces normalisées.",
+      "status": "draft",
+      "labelCount": 12
+    }
+  },
+  "assets/images/seite-17-abbildung-06.png": {
+    "number": 5,
+    "page": 17,
+    "sourceHash": "71ab3e01990feaa1d3296d362887cd2490b641265022ef9ae34675a8e2da345a",
+    "de": {
+      "caption": "Allgemeines Publish-Find-Bind-Muster",
+      "alt": "Allgemeines Publish-Find-Bind-Muster",
+      "file": "assets/images/seite-17-abbildung-06.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-05-en.svg",
+      "caption": "Generic Publish-Find-Bind pattern",
+      "alt": "Provider publishes in a catalogue, consumer searches the catalogue and uses the provider’s resource.",
+      "status": "draft",
+      "labelCount": 6
+    },
+    "fr": {
+      "file": "assets/images/figure-05-fr.svg",
+      "caption": "Modèle générique Publish-Find-Bind",
+      "alt": "Le fournisseur publie dans un catalogue ; l’utilisateur le consulte et utilise la ressource du fournisseur.",
+      "status": "draft",
+      "labelCount": 6
+    }
+  },
+  "assets/images/seite-17-abbildung-07.png": {
+    "number": 6,
+    "page": 17,
+    "sourceHash": "2059fee2a2083c6a8a7f02e5ad7a3a22e5689370a4ec2d7a64466ffdbbd4c325",
+    "de": {
+      "caption": "Publish-Find-Bind-Muster – übertragen auf die Architektur der GDI-DE",
+      "alt": "Publish-Find-Bind-Muster – übertragen auf die Architektur der GDI-DE",
+      "file": "assets/images/seite-17-abbildung-07.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-06-en.svg",
+      "caption": "Publish-Find-Bind pattern applied to the GDI-DE architecture",
+      "alt": "Decentralised discovery services publish metadata in Geodatenkatalog.de; applications search and use distributed spatial data services.",
+      "status": "draft",
+      "labelCount": 10
+    },
+    "fr": {
+      "file": "assets/images/figure-06-fr.svg",
+      "caption": "Modèle Publish-Find-Bind appliqué à l’architecture de la GDI-DE",
+      "alt": "Les services de recherche décentralisés publient les métadonnées dans Geodatenkatalog.de ; les applications recherchent et utilisent les services distribués.",
+      "status": "draft",
+      "labelCount": 10
+    }
+  },
+  "assets/images/seite-18-abbildung-08.png": {
+    "number": 7,
+    "page": 18,
+    "sourceHash": "999bd4fb90d73a0c0cc66b9473e1e89f3989a3de4292ea1d15514406f9a26e74",
+    "de": {
+      "caption": "Zusammenhang zwischen Geodaten mit Daten-Metadaten, Geodatendiensten mit Dienst-Metadaten und Capabilities, die direkt über den entsprechenden Dienst abgefragt werden können",
+      "alt": "Zusammenhang zwischen Geodaten mit Daten-Metadaten, Geodatendiensten mit Dienst-Metadaten und Capabilities, die direkt über den entsprechenden Dienst abgefragt werden können",
+      "file": "assets/images/seite-18-abbildung-08.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-07-en.svg",
+      "caption": "Relationship between spatial datasets with dataset metadata, spatial data services with service metadata, and capabilities that can be retrieved directly from the service",
+      "alt": "Dataset and service metadata describe the respective resources; capabilities or an Atom feed describe the service.",
+      "status": "draft",
+      "labelCount": 9
+    },
+    "fr": {
+      "file": "assets/images/figure-07-fr.svg",
+      "caption": "Relation entre les données géographiques et leurs métadonnées, les services de données géographiques et leurs métadonnées, et les capacités accessibles directement via le service",
+      "alt": "Les métadonnées décrivent les ressources ; les capacités ou un flux Atom décrivent le service.",
+      "status": "draft",
+      "labelCount": 9
+    }
+  },
+  "assets/images/seite-19-abbildung-09.png": {
+    "number": 8,
+    "page": 19,
+    "sourceHash": "7b4b38a15c131158c83dc3e07edccaaa6fc22c5b389a4734344ce5f1772d92c9",
+    "de": {
+      "caption": "Kopplung der Geodaten und Geodatendienste über Identifikatoren und Hyperlinks",
+      "alt": "Kopplung der Geodaten und Geodatendienste über Identifikatoren und Hyperlinks",
+      "file": "assets/images/seite-19-abbildung-09.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-08-en.svg",
+      "caption": "Linking spatial data and spatial data services via identifiers and hyperlinks",
+      "alt": "Identifiers and hyperlinks connect metadata records, spatial datasets, services and capabilities.",
+      "status": "draft",
+      "labelCount": 13
+    },
+    "fr": {
+      "file": "assets/images/figure-08-fr.svg",
+      "caption": "Couplage des données et services de données géographiques au moyen d’identifiants et d’hyperliens",
+      "alt": "Des identifiants et des hyperliens relient les métadonnées, les jeux de données, les services et leurs capacités.",
+      "status": "draft",
+      "labelCount": 13
+    }
+  },
+  "assets/images/seite-20-abbildung-10.png": {
+    "number": 9,
+    "page": 20,
+    "sourceHash": "46b3d29b63bc64dc6d458a6b3c169d8b9406c3b4c67fd7ae178af607c2702bb7",
+    "de": {
+      "caption": "Schematische Abbildung einer Authentifizierungs- und Autorisierungsinfrastruktur (AAI)",
+      "alt": "Schematische Abbildung einer Authentifizierungs- und Autorisierungsinfrastruktur (AAI)",
+      "file": "assets/images/seite-20-abbildung-10.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-09-en.svg",
+      "caption": "Schematic representation of an authentication and authorisation infrastructure (AAI)",
+      "alt": "Federation of organisations with users, identity providers and service providers.",
+      "status": "draft",
+      "labelCount": 5
+    },
+    "fr": {
+      "file": "assets/images/figure-09-fr.svg",
+      "caption": "Représentation schématique d’une infrastructure d’authentification et d’autorisation (AAI)",
+      "alt": "Fédération d’organisations comprenant des utilisateurs, des fournisseurs d’identité et des fournisseurs de service.",
+      "status": "draft",
+      "labelCount": 5
+    }
+  },
+  "assets/images/seite-23-abbildung-11.png": {
+    "number": 10,
+    "page": 23,
+    "sourceHash": "2e5ac6d097c8c5174e91764371e04febb7a5dd283e84f6ed726fe9520ba5f98e",
+    "de": {
+      "caption": "Beziehungen zwischen einer nationalen und dezentralen Komponente",
+      "alt": "Beziehungen zwischen einer nationalen und dezentralen Komponente",
+      "file": "assets/images/seite-23-abbildung-11.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-10-en.svg",
+      "caption": "Relationships between a national and a decentralised component",
+      "alt": "National and decentralised components expose and require interfaces in the overall system.",
+      "status": "draft",
+      "labelCount": 9
+    },
+    "fr": {
+      "file": "assets/images/figure-10-fr.svg",
+      "caption": "Relations entre un composant national et un composant décentralisé",
+      "alt": "Les composants nationaux et décentralisés fournissent et requièrent des interfaces dans le système global.",
+      "status": "draft",
+      "labelCount": 9
+    }
+  },
+  "assets/images/seite-25-abbildung-12.png": {
+    "number": 11,
+    "page": 25,
+    "sourceHash": "e3bda59f87dbeda3c451357320c5f3c8e0023d8cb8c328433312b92597e45f6e",
+    "de": {
+      "caption": "Komponentendiagramm Geodatenkatalog.de",
+      "alt": "Komponentendiagramm Geodatenkatalog.de",
+      "file": "assets/images/seite-25-abbildung-12.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-11-en.svg",
+      "caption": "Component diagram of Geodatenkatalog.de",
+      "alt": "Geoportal.de searches metadata through Geodatenkatalog.de, which collects metadata from decentralised components.",
+      "status": "draft",
+      "labelCount": 5
+    },
+    "fr": {
+      "file": "assets/images/figure-11-fr.svg",
+      "caption": "Diagramme de composants de Geodatenkatalog.de",
+      "alt": "Geoportal.de recherche les métadonnées via Geodatenkatalog.de, qui collecte les métadonnées des composants décentralisés.",
+      "status": "draft",
+      "labelCount": 5
+    }
+  },
+  "assets/images/seite-26-abbildung-13.png": {
+    "number": 12,
+    "page": 26,
+    "sourceHash": "bb3d5382d6f35f0caba3425b98fb197bf8b56004a86c07095ef9e39923ca11ba",
+    "de": {
+      "caption": "Komponentendiagramm GDI-DE Testsuite",
+      "alt": "Komponentendiagramm GDI-DE Testsuite",
+      "file": "assets/images/seite-26-abbildung-13.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-12-en.svg",
+      "caption": "Component diagram of GDI-DE Testsuite",
+      "alt": "The GDI-DE Testsuite offers conformance tests for spatial data services, spatial data and metadata.",
+      "status": "draft",
+      "labelCount": 8
+    },
+    "fr": {
+      "file": "assets/images/figure-12-fr.svg",
+      "caption": "Diagramme de composants de GDI-DE Testsuite",
+      "alt": "GDI-DE Testsuite propose des tests de conformité pour les services, données et métadonnées géographiques.",
+      "status": "draft",
+      "labelCount": 8
+    }
+  },
+  "assets/images/seite-28-abbildung-14.png": {
+    "number": 13,
+    "page": 28,
+    "sourceHash": "b5611363880a5263ebda6210c912c80047355a8f0aad5212dc5e83176d1e937c",
+    "de": {
+      "caption": "Komponentendiagramm Geoportal.de",
+      "alt": "Komponentendiagramm Geoportal.de",
+      "file": "assets/images/seite-28-abbildung-14.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-13-en.svg",
+      "caption": "Component diagram of Geoportal.de",
+      "alt": "Geoportal.de integrates spatial data services and uses metadata from Geodatenkatalog.de.",
+      "status": "draft",
+      "labelCount": 6
+    },
+    "fr": {
+      "file": "assets/images/figure-13-fr.svg",
+      "caption": "Diagramme de composants de Geoportal.de",
+      "alt": "Geoportal.de intègre les services de données géographiques et utilise les métadonnées de Geodatenkatalog.de.",
+      "status": "draft",
+      "labelCount": 6
+    }
+  },
+  "assets/images/seite-29-abbildung-15.png": {
+    "number": 14,
+    "page": 29,
+    "sourceHash": "df39c215c02ea4723db6e0dad58ce9d486a0b3a80adf4a2f723d4fd2711edffd",
+    "de": {
+      "caption": "Komponentendiagramm GDI-DE Registry",
+      "alt": "Komponentendiagramm GDI-DE Registry",
+      "file": "assets/images/seite-29-abbildung-15.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-14-en.svg",
+      "caption": "Component diagram of GDI-DE Registry",
+      "alt": "GDI-DE Registry provides registry content to spatial data and service components and supports maintaining registry content.",
+      "status": "draft",
+      "labelCount": 6
+    },
+    "fr": {
+      "file": "assets/images/figure-14-fr.svg",
+      "caption": "Diagramme de composants de GDI-DE Registry",
+      "alt": "GDI-DE Registry fournit le contenu du registre aux composants de données et de services et permet sa gestion.",
+      "status": "draft",
+      "labelCount": 6
+    }
+  },
+  "assets/images/seite-30-abbildung-16.png": {
+    "number": 15,
+    "page": 30,
+    "sourceHash": "f37882564943b1c676ccda0c4c27ce44780814b8364e5a5af06e253a151a6fcb",
+    "de": {
+      "caption": "Komponentendiagramm GDI-DE Monitor",
+      "alt": "Komponentendiagramm GDI-DE Monitor",
+      "file": "assets/images/seite-30-abbildung-16.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-15-en.svg",
+      "caption": "Component diagram of GDI-DE Monitor",
+      "alt": "GDI-DE Monitor uses metadata and runs tests via the GDI-DE Testsuite.",
+      "status": "draft",
+      "labelCount": 8
+    },
+    "fr": {
+      "file": "assets/images/figure-15-fr.svg",
+      "caption": "Diagramme de composants de GDI-DE Monitor",
+      "alt": "GDI-DE Monitor utilise les métadonnées et exécute des tests via GDI-DE Testsuite.",
+      "status": "draft",
+      "labelCount": 8
+    }
+  },
+  "assets/images/seite-35-abbildung-17.png": {
+    "number": 16,
+    "page": 35,
+    "sourceHash": "beb9836dbcd188264c7a692016a58744e2259fa8ba1b884ed4bd7668b67b8b23",
+    "de": {
+      "caption": "Vereinfachte Darstellung von Kernprozess und Rollen in der GDI-DE",
+      "alt": "Vereinfachte Darstellung von Kernprozess und Rollen in der GDI-DE",
+      "file": "assets/images/seite-35-abbildung-17.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-16-en.svg",
+      "caption": "Simplified representation of the core process and roles in the GDI-DE",
+      "alt": "Publish, find and bind processes and responsibilities of national, decentralised and using organisations.",
+      "status": "draft",
+      "labelCount": 7
+    },
+    "fr": {
+      "file": "assets/images/figure-16-fr.svg",
+      "caption": "Représentation simplifiée du processus central et des rôles au sein de la GDI-DE",
+      "alt": "Processus de publication, recherche et intégration et responsabilités des organisations nationales, décentralisées et utilisatrices.",
+      "status": "draft",
+      "labelCount": 7
+    }
+  },
+  "assets/images/seite-36-abbildung-18.png": {
+    "number": 17,
+    "page": 36,
+    "sourceHash": "86071f148f05585ca019b34f3a0255114d4d1b93fdebd27779002d185b33fdcf",
+    "de": {
+      "caption": "Spezialisierung nationaler und dezentraler Anbieterrollen",
+      "alt": "Spezialisierung nationaler und dezentraler Anbieterrollen",
+      "file": "assets/images/seite-36-abbildung-18.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-17-en.svg",
+      "caption": "Specialisation of national and decentralised provider roles",
+      "alt": "Hierarchy of provider roles for national components and decentralised technical components.",
+      "status": "draft",
+      "labelCount": 12
+    },
+    "fr": {
+      "file": "assets/images/figure-17-fr.svg",
+      "caption": "Spécialisation des rôles de fournisseurs nationaux et décentralisés",
+      "alt": "Hiérarchie des rôles de fournisseurs des composants techniques nationaux et décentralisés.",
+      "status": "draft",
+      "labelCount": 12
+    }
+  },
+  "assets/images/seite-37-abbildung-19.png": {
+    "number": 18,
+    "page": 37,
+    "sourceHash": "16c5acb5dcdb848697145233e8253a364b39f505c3e75ebcd15277174de2b7e6",
+    "de": {
+      "caption": "UML Sequenzdiagramm zur Beschreibung von Interaktionen",
+      "alt": "UML Sequenzdiagramm zur Beschreibung von Interaktionen",
+      "file": "assets/images/seite-37-abbildung-19.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-18-en.svg",
+      "caption": "UML sequence diagram describing interactions",
+      "alt": "UML example with two participants, alternative flows, message, reply and self-call.",
+      "status": "draft",
+      "labelCount": 8
+    },
+    "fr": {
+      "file": "assets/images/figure-18-fr.svg",
+      "caption": "Diagramme de séquence UML décrivant les interactions",
+      "alt": "Exemple UML avec deux participants, flux alternatifs, message, réponse et auto-appel.",
+      "status": "draft",
+      "labelCount": 8
+    }
+  },
+  "assets/images/seite-39-abbildung-20.png": {
+    "number": 19,
+    "page": 39,
+    "sourceHash": "c1f0cc00ecd68ccfe021055f60316aa314809a0a13c115373a945edc4dc59ac2",
+    "de": {
+      "caption": "Sequenzdiagramm „Geodaten bereitstellen“",
+      "alt": "Sequenzdiagramm „Geodaten bereitstellen“",
+      "file": "assets/images/seite-39-abbildung-20.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-19-en.svg",
+      "caption": "Sequence diagram: Providing spatial data",
+      "alt": "Ten steps for providing spatial data, including registration, storage, conformance tests, access rights and metadata publication.",
+      "status": "draft",
+      "labelCount": 21
+    },
+    "fr": {
+      "file": "assets/images/figure-19-fr.svg",
+      "caption": "Diagramme de séquence : fourniture de données géographiques",
+      "alt": "Dix étapes de mise à disposition des données, notamment enregistrement, stockage, tests de conformité, droits d’accès et publication des métadonnées.",
+      "status": "draft",
+      "labelCount": 21
+    }
+  },
+  "assets/images/seite-41-abbildung-21.png": {
+    "number": 20,
+    "page": 41,
+    "sourceHash": "f25a15f5abac1b24abd88dca6338ed90f4132bd1d9128d68d1a89c7bd0ede8ba",
+    "de": {
+      "caption": "Sequenzdiagramm „Metadaten zentral bereitstellen“",
+      "alt": "Sequenzdiagramm „Metadaten zentral bereitstellen“",
+      "file": "assets/images/seite-41-abbildung-21.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-20-en.svg",
+      "caption": "Sequence diagram: Providing metadata centrally",
+      "alt": "Conformance test, retrieval interval and recurring metadata retrieval by Geodatenkatalog.de.",
+      "status": "draft",
+      "labelCount": 12
+    },
+    "fr": {
+      "file": "assets/images/figure-20-fr.svg",
+      "caption": "Diagramme de séquence : fourniture centralisée de métadonnées",
+      "alt": "Test de conformité, intervalle de collecte et collecte récurrente des métadonnées par Geodatenkatalog.de.",
+      "status": "draft",
+      "labelCount": 12
+    }
+  },
+  "assets/images/seite-42-abbildung-22.png": {
+    "number": 21,
+    "page": 42,
+    "sourceHash": "b4606df5e5cd13a1d3fa90a544592cae8dd0e0d6b8655bc6d420c2156a73d6e7",
+    "de": {
+      "caption": "Sequenzdiagramm „Geodaten suchen“",
+      "alt": "Sequenzdiagramm „Geodaten suchen“",
+      "file": "assets/images/seite-42-abbildung-22.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-21-en.svg",
+      "caption": "Sequence diagram: Discovering spatial data",
+      "alt": "Geoportal.de builds a search index; users submit search terms or systems submit CSW queries.",
+      "status": "draft",
+      "labelCount": 14
+    },
+    "fr": {
+      "file": "assets/images/figure-21-fr.svg",
+      "caption": "Diagramme de séquence : recherche de données géographiques",
+      "alt": "Geoportal.de crée un index de recherche ; les utilisateurs soumettent des termes ou les systèmes des requêtes CSW.",
+      "status": "draft",
+      "labelCount": 14
+    }
+  },
+  "assets/images/seite-43-abbildung-23.png": {
+    "number": 22,
+    "page": 43,
+    "sourceHash": "77ca03fbe2561924253d8282d074149c3a6425d71e12043e700b9f27848e7f27",
+    "de": {
+      "caption": "Sequenzdiagramm „Geodaten einbinden“",
+      "alt": "Sequenzdiagramm „Geodaten einbinden“",
+      "file": "assets/images/seite-43-abbildung-23.png",
+      "status": "original"
+    },
+    "en": {
+      "file": "assets/images/figure-22-en.svg",
+      "caption": "Sequence diagram: Integrating spatial data",
+      "alt": "Humans access a dataset via Geoportal.de; systems call a spatial data service directly.",
+      "status": "draft",
+      "labelCount": 12
+    },
+    "fr": {
+      "file": "assets/images/figure-22-fr.svg",
+      "caption": "Diagramme de séquence : intégration de données géographiques",
+      "alt": "Les personnes accèdent à un jeu de données via Geoportal.de ; les systèmes appellent directement un service de données géographiques.",
+      "status": "draft",
+      "labelCount": 12
+    }
+  }
+}

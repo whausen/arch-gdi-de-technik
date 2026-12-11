@@ -1,0 +1,119 @@
+name: GDI-DE – Entwurf und dreisprachige Ausgabe
+on:
+  workflow_dispatch:
+    inputs:
+      generate_ai:
+        description: 'Kostenpflichtige vollständige KI-Generierung ausdrücklich starten'
+        type: boolean
+        default: false
+  push:
+    branches: [main, 'entwurf/**']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - name: PDF und Audio-Werkzeuge installieren
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-crosextra-carlito
+          python -m pip install playwright==1.56.0 pymupdf
+          python -m playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: generated
+          key: gdi-ai-v03-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gdi-ai-v03-
+      - name: Alle drei Sprachen vollständig generieren
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.generate_ai
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python ai_generate.py --pages all --languages de,en,fr --audio
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: generated
+          key: gdi-ai-v03-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Redaktionelle Struktur prüfen
+        run: python editorial_check.py
+      - name: Vollständigkeit prüfen
+        env:
+          ALLOW_PREVIEW: ${{ vars.GDI_ALLOW_PARTIAL_PREVIEW }}
+        run: |
+          if [ "$ALLOW_PREVIEW" = "true" ]; then
+            python check_release.py --probe > coverage.json
+          else
+            python check_release.py --require-complete --probe > coverage.json
+          fi
+      - name: Website und PDFs erstellen
+        run: |
+          mkdir -p site
+          cp -r assets original generated site/
+          cp index.md coverage.json site/
+          touch site/.nojekyll
+          GDI_EDITION=published GDI_SOURCE_COMMIT=$(git rev-parse HEAD) python build.py --published-pdfs --output site/index.html
+          python generate_pdfs.py --out site
+          test -s site/Entwurf.pdf && test -s site/Entwurf-mit-Aenderungen.pdf
+          if python -c 'import json; import sys; sys.exit(not json.load(open("coverage.json"))["complete"])'; then
+            test -s site/Entwurf-en.pdf && test -s site/Entwurf-fr.pdf
+          fi
+      - name: Gemeinsamen Entwurfsbranch ermitteln
+        id: draft
+        run: |
+          branch=$(python -c 'import json; print(json.load(open("versions.json"))["branch"])')
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.draft.outputs.branch != ''
+        with:
+          ref: ${{ steps.draft.outputs.branch }}
+          path: draft-source
+          persist-credentials: false
+      - name: Gemeinsamen Entwurf separat erstellen
+        if: steps.draft.outputs.branch != ''
+        run: |
+          cd draft-source
+          python editorial_check.py
+          mkdir -p ../site/entwurf
+          cp -r assets original generated ../site/entwurf/
+          cp index.md ../site/entwurf/
+          python check_release.py > ../site/entwurf/coverage.json
+          GDI_EDITION=draft GDI_SOURCE_COMMIT=$(git rev-parse HEAD) python build.py --published-pdfs --output ../site/entwurf/index.html
+          python generate_pdfs.py --out ../site/entwurf
+          test -s ../site/entwurf/Entwurf.pdf
+      - name: Fassungen miteinander verlinken
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          root=Path('site/index.html'); draft=Path('site/entwurf/index.html')
+          if draft.exists():
+              # Visible version navigation independent of the skip link.
+              root.write_text(root.read_text().replace('<nav class="toolbar"','<p style="margin:8px 16px"><a href="entwurf/">Gemeinsamer Entwurf 4.2.0</a></p><nav class="toolbar"',1))
+              draft.write_text(draft.read_text().replace('<nav class="toolbar"','<p style="margin:8px 16px"><a href="../">Veröffentlichte Fassung 4.1.0</a></p><nav class="toolbar"',1))
+          PYCODE
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -95,16 +95,6 @@ jobs:
           GDI_EDITION=draft GDI_SOURCE_COMMIT=$(git rev-parse HEAD) python build.py --published-pdfs --output ../site/entwurf/index.html
           python generate_pdfs.py --out ../site/entwurf
           test -s ../site/entwurf/Entwurf.pdf
-      - name: Fassungen miteinander verlinken
-        run: |
-          python - <<'PYCODE'
-          from pathlib import Path
-          root=Path('site/index.html'); draft=Path('site/entwurf/index.html')
-          if draft.exists():
-              # Visible version navigation independent of the skip link.
-              root.write_text(root.read_text().replace('<nav class="toolbar"','<p style="margin:8px 16px"><a href="entwurf/">Gemeinsamer Entwurf 4.2.0</a></p><nav class="toolbar"',1))
-              draft.write_text(draft.read_text().replace('<nav class="toolbar"','<p style="margin:8px 16px"><a href="../">Veröffentlichte Fassung 4.1.0</a></p><nav class="toolbar"',1))
-          PYCODE
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -6,7 +6,7 @@ SCHEMA='gdi-segments-v1'
 # Ordered lexer: comments, HTML, link destinations, footnotes, URLs, code,
 # line prefixes and inline delimiters. Unknown markup fails validation.
 ADDRESS=r'(?<![\w@])(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?:www\.|(?:[A-Za-z0-9-]+\.)+(?:de|org|com|net|eu|int|gov|edu)(?=/))[^\s<>\]\)|]*)'
-TOKEN=re.compile(ADDRESS+'|'+r'<!--[\s\S]*?-->|<[^>\n]+>|\]\((?:\\.|[^)\n])*\)|\[\^[^\]\n]+\](?::)?|https?://[^\s<>\]\)|]+|mailto:[^\s<>\]\)|]+|' + r'\x60+[^\n\x60]*\x60+|\\[^\n]|^[ \t]*(?:#{1,6}[ \t]+|[-+>][ \t]+|\d+\.[ \t]+)|^[ \t]*\|?[ \t]*:?-{3,}[\s|:\-]*(?=\n|$)|[ \t]*\n[ \t]*|[!*_\[\]|~\x60]+',re.M)
+TOKEN=re.compile(r'<!--[\s\S]*?-->|<[^>\n]+>|\]\((?:\\.|[^)\n])*\)|\[\^[^\]\n]+\](?::)?|https?://[^\s<>\]\)|]+|mailto:[^\s<>\]\)|]+|' + ADDRESS+'|'+ r'\x60+[^\n\x60]*\x60+|\\[^\n]|^[ \t]*(?:#{1,6}[ \t]+|[-+>][ \t]+|\d+\.[ \t]+)|^[ \t]*\|?[ \t]*:?-{3,}[\s|:\-]*(?=\n|$)|[ \t]*\n[ \t]*|[!*_\[\]|~\x60]+',re.M)
 def partition(source):
     out=[]; pos=0
     def plain(s):

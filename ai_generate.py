@@ -3,6 +3,7 @@
 import argparse, hashlib, json, os, re, urllib.request, urllib.error, pathlib, html, tempfile, subprocess, time
 from check_release import glossary_hash, toc_hash, pages as load_pages
 from ai_segments import translate, SCHEMA
+from english_wording import english_context, rule_hash, problems
 from html.parser import HTMLParser
 P=pathlib.Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--pages',default='all',help='comma-separated pages or all');p.add_argument('--languages',default='de,en,fr');p.add_argument('--audio',action='store_true');p.add_argument('--translate-model',default=os.getenv('TRANSLATE_MODEL','gpt-4.1-mini'));p.add_argument('--tts-model',default=os.getenv('TTS_MODEL','gpt-4o-mini-tts'));p.add_argument('--voice',default='coral');p.add_argument('--root',type=pathlib.Path,default=P);a=p.parse_args();P=a.root.resolve()
@@ -13,6 +14,10 @@ memory_file=out/'segments.json'; memory=json.loads(memory_file.read_text()) if m
 def checkpoint():
     tmp=memory_file.with_suffix('.tmp');tmp.write_text(json.dumps(memory,ensure_ascii=False));tmp.replace(memory_file)
 errors=[]
+english_gloss=english_context(P,gloss)
+wording_revision=rule_hash(P)
+def context(lang):return english_gloss if lang=='en' else gloss
+def translation_key(source,lang):return digest([source,lang,context(lang),a.translate_model,SCHEMA])
 langs=a.languages.split(','); assert set(langs)<= {'de','en','fr'}; nums=list(pages) if a.pages=='all' else [int(n) for n in a.pages.split(',')]; assert all(n in pages for n in nums)
 def digest(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 def request(path,body):
@@ -44,14 +49,16 @@ def spoken(s,lang):
 for n in nums:
     source=pages[n]
     for lang in langs:
-        cache=results.setdefault(lang,{}); old=cache.get(str(n),{}); tf=digest([source,lang,gloss,a.translate_model,SCHEMA]); e=dict(old) if old.get('source')==source else {'source':source}
+        cache=results.setdefault(lang,{}); old=cache.get(str(n),{}); tf=translation_key(source,lang); e=dict(old) if old.get('source')==source else {'source':source}
         if lang!='de' and e.get('translation_hash')!=tf:
             try:
-                text=translate(source,lang,gloss,a.translate_model,memory,complete,checkpoint)
+                text=translate(source,lang,context(lang),a.translate_model,memory,complete,checkpoint)
+                if lang=='en' and problems(source,text):raise ValueError('; '.join(problems(source,text)))
                 if not text.strip() or structure(text)!=structure(source):raise ValueError('Links/anchors changed')
             except (ValueError,TypeError) as exc:
                 errors.append(f'{lang}:{n}: {exc}');print(errors[-1],flush=True);continue
             e={'source':source,'markdown':text,'translation_hash':tf,'kind':'AI translation, unreviewed'}
+        if lang=='en':e['wording_revision']=wording_revision
         e['glossary_hash']=gh
         cache[str(n)]=e;save()
 # Audio is generated after translation, including the actual dynamic TOC headings.
@@ -60,7 +67,7 @@ if a.audio:
       source=pages[n]
       for lang in langs:
         cache=results[lang];e=cache.get(str(n),{})
-        if e.get('source')!=source or (lang!='de' and e.get('translation_hash')!=digest([source,lang,gloss,a.translate_model,SCHEMA])):continue
+        if e.get('source')!=source or (lang!='de' and e.get('translation_hash')!=translation_key(source,lang)):continue
         if a.audio:
             text=spoken(e.get('markdown',source),lang)
             if n in (4,5,6) and '<!-- gdi-toc -->' in source:
@@ -78,7 +85,7 @@ if a.audio:
                 if lang=='en':text=pronounce(text,lang)
                 e['toc_source_hash']=toc_hash(P)
             af=digest([text,gloss,a.tts_model,a.voice,lang]); fname=f'{lang}-{n:02d}-{af[:12]}.mp3'
-            if not (out/fname).exists():
+            if not (out/fname).exists() or (out/fname).stat().st_size<=100:
                 chunks=[]; part=''
                 for word in text.split():
                     if len(part)+len(word)+1>3000 and part:chunks.append(part);part=''
@@ -94,6 +101,7 @@ if a.audio:
                         listing=pathlib.Path(tmp)/'list.txt';listing.write_text(''.join(f"file '{f.name}'\n" for f in files));subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',str(listing),'-c:a','libmp3lame',str(out/('tmp-'+fname))],check=True);(out/('tmp-'+fname)).replace(out/fname)
 
             e.update(audio='generated/'+fname,audio_hash=af)
+            if lang=='en':e['audio_wording_revision']=wording_revision;e['audio_pronunciation_revision']=digest(json.loads((P/'pronunciation-en.json').read_text()))
         cache[str(n)]=e;save();print(lang,n,'ready',flush=True)
 
 (out/'generation-errors.json').write_text(json.dumps(errors,ensure_ascii=False,indent=2))

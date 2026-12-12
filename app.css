@@ -202,3 +202,7 @@
 
 /* 0.9.1 beta 2: compact account and editorial toolbar */
 header.apphead{flex-wrap:wrap}header .account{min-width:0;flex-wrap:wrap}nav.toolbar #ghSave{white-space:nowrap}#previewNotice{color:#657276;font-size:12px}#notice[hidden],#testNotice[hidden],#previewNotice[hidden]{display:none!important}
+
+/* Document information uses row headers instead of visible column headings. */
+.document.document-info table[data-row-headers="true"] tbody th[scope="row"]{background:transparent;font-weight:700;padding:3pt 6pt 3pt 0;border:0;border-bottom:.5pt solid #595151;text-align:left;vertical-align:top;}
+.document.document-info table[data-row-headers="true"] tbody tr:last-child th[scope="row"]{border-bottom:0;}

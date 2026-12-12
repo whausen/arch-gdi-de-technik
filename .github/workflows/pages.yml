@@ -6,6 +6,11 @@ on:
         description: 'Kostenpflichtige vollständige KI-Generierung ausdrücklich starten'
         type: boolean
         default: false
+      ai_target:
+        description: 'Welche Fassung kostenpflichtig aktualisieren?'
+        type: choice
+        options: [both, published, draft]
+        default: both
   push:
     branches: [main, 'entwurf/**']
 permissions:
@@ -16,7 +21,66 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  generate:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.generate_ai
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audio-Werkzeuge
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Entwurfsbranch ermitteln
+        id: draft
+        run: echo "branch=$(python -c 'import json; print(json.load(open("versions.json"))["branch"])')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: inputs.ai_target != 'published'
+        with:
+          ref: ${{ steps.draft.outputs.branch }}
+          path: draft-source
+          persist-credentials: false
+      - name: Referenzdaten wiederherstellen
+        if: inputs.ai_target != 'draft'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ai_store.py restore --edition published
+      - name: Referenz generieren (kostenpflichtig)
+        id: published
+        if: inputs.ai_target != 'draft'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python ai_generate.py --pages all --languages de,en,fr --audio
+      - name: Referenzdaten dauerhaft sichern
+        if: always() && steps.published.outcome != 'skipped' && steps.published.outcome != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ai_store.py save --edition published
+      - name: Entwurfsdaten wiederherstellen
+        if: inputs.ai_target != 'published'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ai_store.py restore --edition draft --root draft-source --seed-published
+      - name: Entwurf generieren (kostenpflichtig)
+        id: draft_ai
+        if: inputs.ai_target != 'published'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python ai_generate.py --root draft-source --pages all --languages de,en,fr --audio
+      - name: Entwurfsdaten dauerhaft sichern
+        if: always() && steps.draft_ai.outcome != 'skipped' && steps.draft_ai.outcome != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ai_store.py save --edition draft --root draft-source
   build:
+    needs: generate
+    if: always() && (needs.generate.result == 'success' || needs.generate.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -32,21 +96,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg fonts-crosextra-carlito
           python -m pip install playwright==1.56.0 pymupdf
           python -m playwright install --with-deps chromium
-      - uses: actions/cache/restore@v4
-        with:
-          path: generated
-          key: gdi-ai-v03-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: gdi-ai-v03-
-      - name: Alle drei Sprachen vollständig generieren
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.generate_ai
+      - name: Referenzdaten aus dauerhaftem Archiv laden
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python ai_generate.py --pages all --languages de,en,fr --audio
-      - uses: actions/cache/save@v4
-        if: always()
-        with:
-          path: generated
-          key: gdi-ai-v03-${{ github.run_id }}-${{ github.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile ai_generate.py ai_store.py check_release.py
+          python ai_store.py restore --edition published
       - name: Redaktionelle Struktur prüfen
         run: python editorial_check.py
       - name: Vollständigkeit prüfen
@@ -83,6 +138,11 @@ jobs:
           ref: ${{ steps.draft.outputs.branch }}
           path: draft-source
           persist-credentials: false
+      - name: Entwurfsdaten aus dauerhaftem Archiv laden
+        if: steps.draft.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ai_store.py restore --edition draft --root draft-source --seed-published
       - name: Gemeinsamen Entwurf separat erstellen
         if: steps.draft.outputs.branch != ''
         run: |
@@ -91,7 +151,7 @@ jobs:
           mkdir -p ../site/entwurf
           cp -r assets original generated ../site/entwurf/
           cp index.md ../site/entwurf/
-          python check_release.py > ../site/entwurf/coverage.json
+          python check_release.py --probe > ../site/entwurf/coverage.json
           GDI_EDITION=draft GDI_SOURCE_COMMIT=$(git rev-parse HEAD) python build.py --published-pdfs --output ../site/entwurf/index.html
           python generate_pdfs.py --out ../site/entwurf
           test -s ../site/entwurf/Entwurf.pdf

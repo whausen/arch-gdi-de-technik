@@ -14,6 +14,9 @@ payload={'versions':json.loads((root/'versions.json').read_text()),'edition':os.
 # Do not expose stale audio in the browser, including changed dynamic TOC headings.
 for missing in payload['release']['missing']:
     parts=missing.split(':')
+    if len(parts)==3 and parts[2]=='translation':
+        entry=payload['ai'].get(parts[0],{}).get(parts[1],{})
+        entry.pop('markdown',None)
     if len(parts)==3 and parts[2]=='audio':
         entry=payload['ai'].get(parts[0],{}).get(parts[1],{})
         entry.pop('audio',None);entry.pop('audio_hash',None)

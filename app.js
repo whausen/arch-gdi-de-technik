@@ -335,12 +335,86 @@ window.addEventListener('afterprint',()=>{$('printroot').replaceChildren();docum
 // Automated build and test interface, does not contact GitHub or external services.
 window.GDI={importExportState:v=>{draft=splitMarkdown(v.markdown);accepted=v.accepted||{};comments=v.comments||[];if(v.results)results=v.results;if(v.glossary)glossary=v.glossary;if(v.figureOverrides)figureOverrides=validateFigureOverrides(v.figureOverrides);},renumberDocument,xrefReport,preparePrint,setPrintTocPages,importMarkdown:md=>{draft=splitMarkdown(md);accepted={};comments=[];draw();refreshToc();}, setLanguage:l=>{if(!['de','en','fr'].includes(l))throw Error('Sprache ungültig');$('language').value=l;$('language').onchange();}, translationComplete:l=>draft.every((_,i)=>l==='de'||!!entry(i+1,l)?.markdown)&&!missingFigureTranslations(l).length, getMarkdown, go, switchMode, getState:()=>({page,subpage,mode,draft:[...draft],changed:draft.filter((v,i)=>v!==base[i]).length,comments:[...comments]}), setPageMarkdown:(n,text)=>{if(n<1||n>TOTAL)throw Error('Seite ungültig');setText(n-1,text);draw();}, reset:()=>{draft=[...committed];accepted={};comments=[];dirty=false;draw();}, referencePages:TOTAL};
 if(data.publishedPdfs){for(let l of ['en','fr'])if(window.GDI.translationComplete(l)){let a=document.createElement('a');a.href='Entwurf-'+l+'.pdf';a.download='';a.textContent='PDF '+l.toUpperCase();$('translatedPdfs').append(a,document.createTextNode(' · '));}}
-function applyAccount(){const edit=canEdit();for(const b of document.querySelectorAll('[data-mode="editor"],[data-mode="review"],[data-mode="ai"]'))b.hidden=!edit;$('save').hidden=!edit;$('githubTransfer').hidden=!edit;$('importMd').disabled=!edit;$('author').value=authorName();$('testMode').hidden=localTest;$('testMode').textContent=data.edition==='published'?'Gemeinsamen Entwurf bearbeiten':'Lokal bearbeiten';$('endTest').hidden=!localTest;$('save').textContent='Lokal speichern';$('save').title='Nur in diesem Browser speichern';$('testNotice').hidden=!localTest;$('accountName').textContent=localTest?'Lokale Bearbeitung':'Lesemodus';$('login').hidden=false;$('logout').hidden=true;}
+function applyAccount(){const edit=canEdit();for(const b of document.querySelectorAll('[data-mode="editor"],[data-mode="review"],[data-mode="ai"]'))b.hidden=!edit;$('save').hidden=!edit;$('githubTransfer').hidden=!edit;$('importMd').disabled=!edit;$('author').value=authorName();$('testMode').hidden=localTest;$('testMode').textContent=data.edition==='published'?'Gemeinsamen Entwurf bearbeiten':'Lokal bearbeiten';$('endTest').hidden=!localTest;$('save').textContent='Lokal speichern';$('save').title='Nur in diesem Browser speichern';$('testNotice').hidden=!localTest;$('accountName').textContent=localTest?'Lokale Bearbeitung':'Lesemodus';$('login').hidden=false;$('logout').hidden=true;ghAccount();}
 function resetTestState(){draft=[...committed];accepted={};comments=[];figureOverrides=JSON.parse(JSON.stringify(data.figureOverrides||{}));glossary=JSON.parse(JSON.stringify(data.glossary||{}));results=JSON.parse(JSON.stringify(data.ai||{}));dirty=false;subpage=0;}
-$('testMode').onclick=()=>{if(data.edition==='published'){location.href='entwurf/';return;}if(localTest)return;resetTestState();localTest=true;let message='Lokale Bearbeitung aktiviert.';try{const raw=localStorage.getItem(testKey);if(raw){const v=JSON.parse(raw);if(!Array.isArray(v.draft)||v.draft.length!==TOTAL||v.draft.some(t=>typeof t!=='string'))throw Error('Ungültiger Entwurf');const figures=validateFigureOverrides(v.figureOverrides||{});draft=v.draft;accepted=v.accepted||{};comments=v.comments||[];figureOverrides=figures;glossary=v.glossary||glossary;results=v.results||results;message='Lokaler Entwurf geladen.';}}catch(e){resetTestState();message='Lokale Bearbeitung aktiviert; gespeicherter Stand nicht lesbar.';}applyAccount();switchMode('editor');note(message);};
-$('endTest').onclick=()=>{if(!localTest)return;if(dirty&&!confirm('Ungespeicherte lokale Änderungen verwerfen?'))return;clearTimeout(saveFeedbackTimer);resetTestState();localTest=false;$('saveStatus').textContent='';applyAccount();switchMode(data.edition==='draft'?'draft':'original');note('Lokale Bearbeitung beendet.'); };
+$('testMode').onclick=()=>{if(data.edition==='published'){location.href='entwurf/';return;}if(localTest)return;if(ghSavedInSession){note('Bitte nach dem zentralen Speichern zuerst die Seite neu laden.');return;}resetTestState();localTest=true;let message='Lokale Bearbeitung aktiviert.';try{const raw=localStorage.getItem(testKey);if(raw){const v=JSON.parse(raw);if(!Array.isArray(v.draft)||v.draft.length!==TOTAL||v.draft.some(t=>typeof t!=='string'))throw Error('Ungültiger Entwurf');const figures=validateFigureOverrides(v.figureOverrides||{});draft=v.draft;accepted=v.accepted||{};comments=v.comments||[];figureOverrides=figures;glossary=v.glossary||glossary;results=v.results||results;message='Lokaler Entwurf geladen.';}}catch(e){resetTestState();message='Lokale Bearbeitung aktiviert; gespeicherter Stand nicht lesbar.';}applyAccount();switchMode('editor');note(message);};
+$('endTest').onclick=()=>{if(!localTest||ghBusy)return;if(ghSavedInSession){if(dirty){note('Bitte Änderungen sichern, bevor die Seite neu geladen wird.');return;}ghToken='';ghUser='';localTest=false;applyAccount();switchMode('draft');note('Bitte nach erfolgreicher Veröffentlichung die Seite neu laden.');return;}if(dirty&&!confirm('Ungespeicherte lokale Änderungen verwerfen?'))return;clearTimeout(saveFeedbackTimer);resetTestState();localTest=false;$('saveStatus').textContent='';applyAccount();switchMode(data.edition==='draft'?'draft':'original');note('Lokale Bearbeitung beendet.'); };
 $('login').onclick=()=>window.open(repo+'/tree/'+branch,'_blank','noopener,noreferrer');
 $('logout').onclick=()=>{};
+
+// Direct GitHub editing pilot. Credentials exist only in this closure; never serialize them.
+let ghToken='', ghUser='', ghBusy=false, ghBasePages=[...committed], ghBaseGlossary=JSON.parse(JSON.stringify(data.glossary||{})), ghBaseFigures=JSON.parse(JSON.stringify(data.figureOverrides||{}));
+let ghSavedInSession=false;
+const ghRepo='https://api.github.com/repos/whausen/arch-gdi-de-technik';
+const ghAllowed=()=>data.edition==='draft'&&/^entwurf\/\d+\.\d+\.\d+$/.test(branch)&&/^[0-9a-f]{40}$/i.test(data.sourceCommit||'')&&location.protocol==='https:'&&location.hostname==='whausen.github.io'&&location.pathname.startsWith('/arch-gdi-de-technik/entwurf/');
+async function ghRequest(path,method='GET',body,token=ghToken){
+ if(!token)throw Error('Bitte zuerst mit GitHub verbinden.');
+ const url=path==='/user'?'https://api.github.com/user':ghRepo+path;
+ const r=await fetch(url,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',...(body?{body:JSON.stringify(body)}:{})});
+ if(!r.ok){const e=Error('GitHub HTTP '+r.status);e.status=r.status;throw e;}return r.json();
+}
+function ghAccount(){const connected=!!ghToken;$('ghConnect').hidden=!ghAllowed()||connected;$('ghDisconnect').hidden=!connected;$('ghSave').hidden=!connected||!localTest;$('ghSave').disabled=ghBusy;$('ghDisconnect').disabled=ghBusy;$('endTest').disabled=ghBusy;if(connected)$('accountName').textContent=ghUser+(localTest?' · Bearbeitung':'');}
+function ghConnectDialog(){
+ if(!ghAllowed()||ghBusy)return;
+ const {d,field,button}=objectDialog('Mit GitHub verbinden');
+ const p=document.createElement('p');p.textContent='Pilot: Nur ein Fine-grained Personal Access Token für whausen/arch-gdi-de-technik mit Contents: Read and write. Der Token bleibt nur im Arbeitsspeicher dieser Seite. Nicht im Chat teilen. Bei Neuladen erneut verbinden.';d.append(p);
+ const a=document.createElement('a');a.href='https://github.com/settings/personal-access-tokens/new';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Persönlichen Token auf GitHub erstellen';d.append(a);
+ const input=field('Persönlicher GitHub-Token','input','password');input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');
+ const status=document.createElement('p');status.setAttribute('role','status');d.append(status);
+ let closed=false;d.addEventListener('close',()=>{closed=true;input.value='';});
+ const submit=button('Verbinden',async()=>{
+  let t=input.value.trim();input.value='';if(!/^github_pat_[A-Za-z0-9_]+$/.test(t)){status.textContent='Bitte einen Fine-grained Token verwenden.';return;}
+  submit.disabled=true;status.textContent='GitHub-Konto und Entwurfszugriff prüfen …';
+  try{const u=await ghRequest('/user','GET',null,t);const r=await ghRequest('','GET',null,t);if(u.login!=='whausen'||r.full_name!=='whausen/arch-gdi-de-technik'||r.permissions?.push!==true)throw Error('Pilot nur für whausen mit Schreibberechtigung.');await ghRequest('/git/ref/heads/'+branch.split('/').map(encodeURIComponent).join('/'),'GET',null,t);if(closed)return;ghToken=t;ghUser=u.login;if(!localTest)$('testMode').click();ghAccount();note('Verbunden als '+ghUser+' · Schreibzugriff wird beim Commit geprüft.');d.close();}
+  catch(e){if(!closed)status.textContent='Verbindung nicht möglich: '+e.message;}finally{t='';submit.disabled=false;}
+ });
+ button('Abbrechen',()=>d.close());d.showModal();
+}
+function ghEqual(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function ghMerge(base,mine,theirs){if(ghEqual(mine,theirs)||ghEqual(theirs,base))return {value:mine};if(ghEqual(mine,base))return {value:theirs};return {conflict:true};}
+function ghChoose(title,b,m,t){return new Promise(resolve=>{const {d,button}=objectDialog('Konflikt: '+title);let done=false;const finish=v=>{if(done)return;done=true;resolve(v);d.close();};d.addEventListener('close',()=>{if(!done){done=true;resolve(null);}});for(const [name,value] of [['Ausgangsstand',b],['Meine Fassung',m],['Gemeinsamer Stand',t]]){const h=document.createElement('h3');h.textContent=name;d.append(h);const pre=document.createElement('pre');pre.textContent=typeof value==='string'?value:JSON.stringify(value,null,2);pre.style.cssText='max-height:22vh;overflow:auto;white-space:pre-wrap;border:1px solid #ccc;padding:8px';d.append(pre);}
+ const field=document.createElement('textarea');field.rows=8;field.style.width='100%';field.value=typeof m==='string'?m:JSON.stringify(m,null,2);field.setAttribute('aria-label','Zusammengeführte Fassung');d.append(field);
+ button('Meine Fassung übernehmen',()=>finish({value:m}));button('Gemeinsamen Stand übernehmen',()=>finish({value:t}));button('Bearbeitete Fassung übernehmen',()=>{try{finish({value:typeof m==='string'?field.value:JSON.parse(field.value)});}catch{field.setCustomValidity('Ungültiges JSON');field.reportValidity();}});button('Speichern abbrechen',()=>finish(null));d.showModal();});}
+async function ghResolve(title,b,m,t){const r=ghMerge(b,m,t);if(!r.conflict)return r.value;const chosen=await ghChoose(title,b,m,t);if(!chosen)throw Error('Konfliktauflösung abgebrochen.');return chosen.value;}
+async function ghRead(path,head,optional=false){try{const f=await ghRequest('/contents/'+path+'?ref='+encodeURIComponent(head));if(f.encoding!=='base64'||typeof f.content!=='string')throw Error('Datei kann nicht sicher gelesen werden: '+path);return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0)));}catch(e){if(optional&&e.status===404)return '{}';throw e;}}
+async function ghSave(){
+ if(!ghAllowed()||!ghToken||!localTest||ghBusy)return;
+ ghBusy=true;ghAccount();const status=$('saveStatus');const localPages=[...draft],localGlossary=JSON.parse(JSON.stringify(glossary)),localFigures=JSON.parse(JSON.stringify(figureOverrides));const localResults=JSON.stringify(results);
+ try{
+  // Preserve a local recovery copy before any remote write.
+  if(!saveLocal())throw Error('Lokale Sicherung fehlgeschlagen. Bitte zuerst Markdown exportieren.');
+  status.textContent='GitHub-Stand prüfen …';
+  const refPath='/git/ref/heads/'+branch.split('/').map(encodeURIComponent).join('/');
+  const head=(await ghRequest(refPath)).object.sha;if(!/^[a-f0-9]{40}$/i.test(head))throw Error('Ungültiger Branchstand.');
+  const current=await ghRequest('/git/commits/'+head);
+  const remotePages=splitMarkdown(await ghRead('index.md',head)),remoteGlossary=JSON.parse(await ghRead('glossary.json',head)),remoteFigures=JSON.parse(await ghRead('figure-overrides.json',head,true));
+  const merged=[];for(let i=0;i<TOTAL;i++)merged.push(normalize(await ghResolve('Originalseite '+(i+1),ghBasePages[i],localPages[i],remotePages[i])));
+  const mg=await ghResolve('Wörterbuch',ghBaseGlossary,localGlossary,remoteGlossary);
+  const mf=validateFigureOverrides(await ghResolve('Abbildungsdaten',ghBaseFigures,localFigures,remoteFigures));
+  if(!mg||Array.isArray(mg)||typeof mg!=='object'||Object.values(mg).some(x=>!x||typeof x!=='object'||Array.isArray(x)||Object.values(x).some(y=>typeof y!=='string')))throw Error('Ungültige Wörterbuchstruktur.');
+  if(!ghEqual(draft,localPages)||!ghEqual(glossary,localGlossary)||!ghEqual(figureOverrides,localFigures)||JSON.stringify(results)!==localResults)throw Error('Während des Speicherns wurde lokal weiterbearbeitet. Bitte erneut speichern.');
+  const entries=[];
+  if(!ghEqual(merged,remotePages)){const md=merged.map((s,i)=>'<a id="seite-'+(i+1)+'"></a>\n\n<!-- Originalseite '+(i+1)+' -->\n\n'+s.trimEnd()+'\n').join('\n');splitMarkdown(md);entries.push({path:'index.md',content:md});}
+  if(!ghEqual(mg,remoteGlossary))entries.push({path:'glossary.json',content:JSON.stringify(mg,null,2)+'\n'});
+  if(!ghEqual(mf,remoteFigures))entries.push({path:'figure-overrides.json',content:JSON.stringify(mf,null,2)+'\n'});
+  if(entries.length){
+   // A single commit for all changed files; non-fast-forward rejects concurrent pushes.
+   const tree=await ghRequest('/git/trees','POST',{base_tree:current.tree.sha,tree:entries.map(e=>({...e,mode:'100644',type:'blob'}))});
+   const commit=await ghRequest('/git/commits','POST',{message:'Entwurf aktualisiert',tree:tree.sha,parents:[head]});
+   if(!ghEqual(draft,localPages)||!ghEqual(glossary,localGlossary)||!ghEqual(figureOverrides,localFigures)||JSON.stringify(results)!==localResults)throw Error('Während des Speicherns wurde lokal weiterbearbeitet. Bitte erneut speichern.');
+   if((await ghRequest(refPath)).object.sha!==head)throw Error('Der Branch wurde inzwischen geändert. Bitte erneut speichern.');
+   await ghRequest('/git/refs/heads/'+branch.split('/').map(encodeURIComponent).join('/'),'PATCH',{sha:commit.sha,force:false});
+   status.textContent='Auf GitHub gespeichert · '+commit.sha.slice(0,7)+' · Veröffentlichung folgt automatisch';
+  }else status.textContent='Gemeinsamer Stand bereits aktuell.';
+  draft=merged;glossary=mg;figureOverrides=mf;ghBasePages=[...merged];ghBaseGlossary=JSON.parse(JSON.stringify(mg));ghBaseFigures=JSON.parse(JSON.stringify(mf));ghSavedInSession=true;dirty=false;
+  // Do not store a new baseline under an older deployment's local-storage key.
+  try{localStorage.removeItem(testKey);}catch{}
+  draw();refreshToc();note('Gemeinsamer Entwurf synchronisiert. Kommentare und KI-Importe bleiben lokal. Bitte nach Deployment neu laden.');
+ }catch(e){status.textContent='Nicht zentral gespeichert: '+e.message+' · Lokale Sicherung bleibt erhalten.';status.dataset.state='error';}
+ finally{ghBusy=false;ghAccount();}
+}
+$('ghConnect').onclick=ghConnectDialog;$('ghSave').onclick=ghSave;$('ghDisconnect').onclick=()=>{if(ghBusy)return;ghToken='';ghUser='';applyAccount();note('GitHub-Verbindung beendet.');};
+
 // Tokenless handoff. GitHub performs authentication and the actual commit.
 $('githubTransfer').onclick=()=>{
  if(!canEdit())return;

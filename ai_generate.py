@@ -32,10 +32,14 @@ def save():
     tmp=manifest.with_suffix('.tmp');tmp.write_text(json.dumps(results,ensure_ascii=False,indent=2));tmp.replace(manifest)
 def structure(s):
     return re.findall(r'\]\(([^)]+)\)|<a id="([^"]+)"',s)
+def pronounce(s,lang):
+    terms={k:v.get('speech_'+lang) for k,v in gloss.items() if v.get('speech_'+lang)}
+    if lang=='en' and (P/'pronunciation-en.json').is_file():terms.update(json.loads((P/'pronunciation-en.json').read_text()))
+    if terms:s=re.sub(r'(?<!\w)(?:'+'|'.join(map(re.escape,sorted(terms,key=len,reverse=True)))+r')(?!\w)',lambda m:terms[m[0]],s)
+    return s
 def spoken(s,lang):
     s=re.sub(r'<a\b[^>]*>\s*</a>','',s);s=re.sub(r'!\[([^]]*)\]\([^)]*\)',r'\1',s);s=re.sub(r'\[([^]]*)\]\([^)]*\)',r'\1',s);s=re.sub(r'<[^>]+>','',s);s=re.sub(r'^\s*\|?[ :|\-]+\|?\s*$','',s,flags=re.M);s=re.sub(r'[#*`|]',' ',s);s=html.unescape(s)
-    terms={k:v.get('speech_'+lang) for k,v in gloss.items() if v.get('speech_'+lang)}
-    if terms:s=re.sub(r'(?<!\w)(?:'+'|'.join(map(re.escape,sorted(terms,key=len,reverse=True)))+r')(?!\w)',lambda m:terms[m[0]],s)
+    s=pronounce(s,lang)
     return re.sub(r'\s+',' ',s).strip()
 for n in nums:
     source=pages[n]
@@ -71,6 +75,7 @@ if a.audio:
                 if t is not None:continue
                 k=n-4; start=len(headings)*k//3; end=len(headings)*(k+1)//3
                 text={'de':'Inhaltsverzeichnis','en':'Table of contents','fr':'Table des matières'}[lang]+'. '+'. '.join(headings[start:end])
+                if lang=='en':text=pronounce(text,lang)
                 e['toc_source_hash']=toc_hash(P)
             af=digest([text,gloss,a.tts_model,a.voice,lang]); fname=f'{lang}-{n:02d}-{af[:12]}.mp3'
             if not (out/fname).exists():

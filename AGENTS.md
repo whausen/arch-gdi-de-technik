@@ -3,7 +3,7 @@
 Geltungsbereich: gesamtes Repository `whausen/arch-gdi-de-technik`. Das beschlossene Dokument Version 4.1.0 vom 27.11.2025 ist die unveränderliche Referenz; `index.md` ist die deutsche, fachlich maßgebliche Entwurfsquelle. Änderungen im Auftrag der Redaktion sind Vorschläge, keine Beschlüsse.
 
 ## Betriebsmodell (GitHub-only)
-Keinen Redaktionsserver, keine eigene OAuth-/Login-Infrastruktur und keine Browser-Schreib-Token voraussetzen. GitHub ist die maßgebliche Identitäts-, Rechte- und Versionsverwaltung. Der Browsereditor ist lokal; die Übernahme erfolgt über GitHub selbst. ChatGPT verwendet die autorisierte GitHub-Anbindung für direkte Entwurfscommits.
+Keinen Redaktionsserver, keine eigene OAuth-/Login-Infrastruktur und keine Browser-Schreib-Token voraussetzen. Optionaler 0.9.1-Pilot nur für whausen: Fine-grained Token ausschließlich flüchtig im Browser, nur offizieller HTTPS-Entwurf, niemals in Chat oder Dateien. Direkter atomarer Commit ohne Force Push, konservative Drei-Wege-Zusammenführung nach Originalseiten; Export bleibt Rückfalloption. GitHub ist die maßgebliche Identitäts-, Rechte- und Versionsverwaltung. Der Browsereditor ist lokal; die Übernahme erfolgt über GitHub selbst. ChatGPT verwendet die autorisierte GitHub-Anbindung für direkte Entwurfscommits.
 
 ## Ablauf für jeden Auftrag
 1. `versions.json`, diese Datei und den aktuellen gemeinsamen Entwurfsbranch `entwurf/4.2.0` lesen. Nur mit explizitem Auftrag direkt dort committen. Keine individuellen Redaktionsbranches oder Pull Requests. Vor dem Commit aktuellen HEAD prüfen; niemals Force Push oder fremde Änderungen überschreiben. Nicht auf main schreiben, nicht selbst mergen oder veröffentlichen. Keine Secrets auslesen oder in Dateien schreiben.

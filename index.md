@@ -30,7 +30,7 @@ Dieses Dokument gibt eine Übersicht über die technischen Aspekte der Architekt
 
 ## Dokumentinformationen
 
-| Merkmal | Angabe |
+|  |  |
 | --- | --- |
 | Bezeichnung | Architektur der GDI-DE – Technik |
 | Autor | Arbeitskreis Architektur |

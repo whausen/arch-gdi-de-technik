@@ -30,6 +30,8 @@ def load(e):
         gh('release','download',tag(e),'--repo',repo,'--pattern',f.name,'--dir',tmp)
         with zipfile.ZipFile(f) as z:
             records=json.loads(z.read('results.json'))
+            if 'segments.json' in z.namelist():
+                cache=generated/'segments.json'; existing=json.loads(cache.read_text()) if cache.exists() else {}; existing.update(json.loads(z.read('segments.json')));cache.write_text(json.dumps(existing,ensure_ascii=False))
             for n in z.namelist():
                 if valid(n) and not (generated/n).exists():
                     (generated/n).write_bytes(z.read(n))
@@ -63,6 +65,7 @@ else:
         f=pathlib.Path(tmp)/('ai-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'.zip')
         with zipfile.ZipFile(f,'w',compression=zipfile.ZIP_DEFLATED) as z:
             z.write(manifest,'results.json')
+            if (generated/'segments.json').exists():z.write(generated/'segments.json','segments.json')
             for v in generated.glob('*.mp3'):
                 if valid(v.name):z.write(v,v.name)
         gh('release','upload',tag(a.edition),str(f),'--repo',repo)

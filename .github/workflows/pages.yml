@@ -11,6 +11,11 @@ on:
         type: choice
         options: [both, published, draft]
         default: both
+      ai_languages:
+        description: 'Sprachen aktualisieren (en für englisches Wording)'
+        type: choice
+        options: ['de,en,fr', en, de, fr]
+        default: 'de,en,fr'
   push:
     branches: [main, 'entwurf/**']
 permissions:
@@ -58,7 +63,7 @@ jobs:
         if: inputs.ai_target != 'draft'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python ai_generate.py --pages all --languages de,en,fr --audio
+        run: python ai_generate.py --pages all --languages '${{ inputs.ai_languages }}' --audio
       - name: Referenzdaten dauerhaft sichern
         if: always() && steps.published.outcome != 'skipped' && steps.published.outcome != ''
         env:
@@ -74,7 +79,7 @@ jobs:
         if: inputs.ai_target != 'published'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python ai_generate.py --root draft-source --pages all --languages de,en,fr --audio
+        run: python ai_generate.py --root draft-source --pages all --languages '${{ inputs.ai_languages }}' --audio
       - name: Entwurfsdaten dauerhaft sichern
         if: always() && steps.draft_ai.outcome != 'skipped' && steps.draft_ai.outcome != ''
         env:
@@ -102,7 +107,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -m py_compile ai_generate.py ai_store.py check_release.py ai_segments.py
+          python -m py_compile ai_generate.py ai_store.py check_release.py ai_segments.py english_wording.py
           python -m unittest test_ai_segments
           python ai_store.py restore --edition published
       - name: Redaktionelle Struktur prüfen

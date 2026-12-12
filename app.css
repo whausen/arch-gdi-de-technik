@@ -199,3 +199,6 @@
 .account{display:flex;align-items:center;gap:12px;margin-left:auto;justify-content:flex-end}.account span{font-size:.9rem}.toolbar [hidden],.account [hidden]{display:none!important}
 
 .test-notice{background:#fff8e4;color:#665017;padding:7px 20px;font-size:13px;border-bottom:1px solid #e6d6a8}.account{flex-wrap:wrap;gap:7px}.account button{font-size:13px}@media(max-width:720px){header.apphead{flex-wrap:wrap}.account{margin-left:auto;justify-content:flex-end}}
+
+/* 0.9.1 beta 2: compact account and editorial toolbar */
+header.apphead{flex-wrap:wrap}header .account{min-width:0;flex-wrap:wrap}nav.toolbar #ghSave{white-space:nowrap}#previewNotice{color:#657276;font-size:12px}#notice[hidden],#testNotice[hidden],#previewNotice[hidden]{display:none!important}

@@ -46,7 +46,7 @@ def translate(source,lang,gloss,model,memory,call,checkpoint):
         for attempt in range(3):
             try:
                 raw=call(system,json.dumps(payload,ensure_ascii=False)).strip()
-                if raw.startswith('```') and raw.endswith('```'):raw=re.sub(r'^```(?:json)?\s*|\s*```
+                if raw.startswith('```') and raw.endswith('```'):raw=raw[3:-3].removeprefix('json').strip()
                 value=json.loads(raw)
                 if not isinstance(value,dict) or set(value)!=set(payload):raise ValueError('JSON keys differ from requested segments')
                 value={k:v.strip() if isinstance(v,str) else v for k,v in value.items()}
@@ -67,18 +67,4 @@ def translate(source,lang,gloss,model,memory,call,checkpoint):
     flush()
     result=''.join(memory[keys[s]] if trans else s for trans,s in parts)
     if signature(source)!=signature(result):raise ValueError('Markdown skeleton changed: '+mismatch(source,result))
-    return result
-,'',raw)
-                value=json.loads(raw)
-                if not isinstance(value,dict) or set(value)!=set(payload) or not all(validate_text(v) for v in value.values()):raise ValueError('Invalid translated text segments')
-                for i,(k,_) in enumerate(batch):memory[k]=value[str(i)]
-                checkpoint();batch.clear();return
-            except (ValueError,TypeError):
-                if attempt==2:raise
-    for k,s in pending.items():
-        if batch and (len(batch)>=35 or sum(len(v) for _,v in batch)+len(s)>6500):flush()
-        batch.append((k,s))
-    flush()
-    result=''.join(memory[keys[s]] if trans else s for trans,s in parts)
-    if signature(source)!=signature(result):raise ValueError('Markdown skeleton changed')
     return result

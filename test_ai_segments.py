@@ -34,4 +34,13 @@ class Segments(unittest.TestCase):
             with self.subTest(page=n):
                 result=translate(src,'en',{},'test',{},lambda system,payload:payload,lambda:None)
                 self.assertEqual(src,result)
+    def test_english_wording(self):
+        from english_wording import problems, english_context, rule_hash
+        from pathlib import Path
+        root=Path(__file__).resolve().parent
+        self.assertTrue(problems('Kst. GDI-DE','Chair GDI-DE'))
+        self.assertFalse(problems('Kst. GDI-DE','Coordination Office SDI Germany'))
+        self.assertTrue(problems('Geodaten','spacial data'))
+        self.assertEqual(english_context(root,{})['__english_rules__']['terms']['Kst. GDI-DE'],'Coordination Office SDI Germany')
+        self.assertEqual(len(rule_hash(root)),64)
 if __name__=='__main__':unittest.main()

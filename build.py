@@ -11,6 +11,12 @@ for f in sorted([*(root/'assets/images').glob('*'),*(root/'assets/pages').glob('
     rel=f.relative_to(root).as_posix()
     assets[rel]='data:'+str(mimetypes.guess_type(f.name)[0] or 'application/octet-stream')+';base64,'+base64.b64encode(f.read_bytes()).decode() if args.standalone else rel
 payload={'versions':json.loads((root/'versions.json').read_text()),'edition':os.getenv('GDI_EDITION','preview'),'sourceCommit':os.getenv('GDI_SOURCE_COMMIT',''),'figureTranslations':json.loads((root/'figure-translations.json').read_text()),'figureOverrides':json.loads((root/'figure-overrides.json').read_text()) if (root/'figure-overrides.json').exists() else {},'figureLayout':json.loads((root/'figure-layout.json').read_text()),'release':report(root),'ai':json.loads((root/'generated/results.json').read_text()),'glossary':json.loads((root/'glossary.json').read_text()),'source':md,'reference':ref['markdown'],'pages':ref['pages'],'assets':assets,'revision':hashlib.sha256(md.encode()).hexdigest()[:12],'publishedPdfs':args.published_pdfs}
+# Do not expose stale audio in the browser, including changed dynamic TOC headings.
+for missing in payload['release']['missing']:
+    parts=missing.split(':')
+    if len(parts)==3 and parts[2]=='audio':
+        entry=payload['ai'].get(parts[0],{}).get(parts[1],{})
+        entry.pop('audio',None);entry.pop('audio_hash',None)
 if args.embed_pdfs:
     payload['pdfDownloads']={f.name:'data:application/pdf;base64,'+base64.b64encode(f.read_bytes()).decode() if args.standalone else 'pdf/'+f.name for f in (root/'pdf').glob('Entwurf*.pdf')}
 html=(root/'template.html').read_text();mapping={'/*APP_CSS*/':root/'app.css','/*MARKED_JS*/':root/'assets/vendor/marked.js','/*DIFF_JS*/':root/'assets/vendor/diff.js','/*APP_JS*/':root/'app.js'}

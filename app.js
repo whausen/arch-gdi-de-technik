@@ -44,7 +44,7 @@ let saveFeedbackTimer;
 function saveLocal(){const btn=$('save'),status=$('saveStatus');clearTimeout(saveFeedbackTimer);let ok=false;try{localStorage.setItem(testKey,JSON.stringify({draft,accepted,comments,figureOverrides,glossary,results}));dirty=false;ok=true;status.textContent='Lokal gespeichert · '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});status.dataset.state='saved';btn.textContent='✓ Gespeichert';}catch(e){status.textContent='Lokales Speichern nicht möglich. Bitte Markdown exportieren.';status.dataset.state='error';btn.textContent='Speichern fehlgeschlagen';}saveFeedbackTimer=setTimeout(()=>{btn.textContent='Lokal speichern';},3000);return ok;}
 function touch(){dirty=true;clearTimeout(saveFeedbackTimer);$('save').textContent='Lokal speichern';$('saveStatus').dataset.state='dirty';$('saveStatus').textContent='Ungespeicherte lokale Änderungen';updateStatus();}
 function setText(i,t){draft[i]=normalize(t);touch();}
-function updateStatus(){const n=draft.filter((v,i)=>v!==base[i]).length;$('changeBadge').textContent=`(${n})`;$('draftStatus').textContent=n?`Entwurf · ${n} ${n===1?'geänderte Seite':'geänderte Seiten'} · nicht freigegeben`:'Entwurf · keine Textänderungen · nicht freigegeben';$('draftStatus').hidden=mode==='original';$('notice').hidden=!['editor','review'].includes(mode);}
+function updateStatus(){const n=draft.filter((v,i)=>v!==base[i]).length;$('changeBadge').textContent=`(${n})`;$('draftStatus').textContent=n?`Entwurf · ${n} ${n===1?'geänderte Seite':'geänderte Seiten'} · nicht freigegeben`:'Entwurf · keine Textänderungen · nicht freigegeben';$('draftStatus').hidden=mode==='original';$('notice').hidden=true;}
 function note(msg){$('status').textContent=msg;}
 function dl(blob,name){const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 function downloadMd(){dl(new Blob([getMarkdown()],{type:'text/markdown;charset=utf-8'}),'index.md');note('Markdown-Datei zum Export bereitgestellt.');}
@@ -353,7 +353,7 @@ async function ghRequest(path,method='GET',body,token=ghToken){
  const r=await fetch(url,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',...(body?{body:JSON.stringify(body)}:{})});
  if(!r.ok){const e=Error('GitHub HTTP '+r.status);e.status=r.status;throw e;}return r.json();
 }
-function ghAccount(){const connected=!!ghToken;$('ghConnect').hidden=!ghAllowed()||connected;$('ghDisconnect').hidden=!connected;$('ghSave').hidden=!connected||!localTest;$('ghSave').disabled=ghBusy;$('ghDisconnect').disabled=ghBusy;$('endTest').disabled=ghBusy;if(connected)$('accountName').textContent=ghUser+(localTest?' · Bearbeitung':'');}
+function ghAccount(){const connected=!!ghToken;$('ghConnect').hidden=!ghAllowed()||connected;$('ghDisconnect').hidden=!connected;$('ghSave').hidden=!connected||!localTest;$('ghSave').disabled=ghBusy;$('ghDisconnect').disabled=ghBusy;$('endTest').disabled=ghBusy;$('save').hidden=!localTest||connected;$('githubTransfer').hidden=!localTest||connected;$('testNotice').hidden=!localTest||connected;if(connected)$('accountName').textContent=ghUser;}
 function ghConnectDialog(){
  if(!ghAllowed()||ghBusy)return;
  const {d,field,button}=objectDialog('Mit GitHub verbinden');
@@ -450,5 +450,5 @@ $('githubTransfer').onclick=()=>{
  button('Schließen',()=>d.close());d.showModal();
  if(basis)check.click();else state.textContent='Offline-Vorschau ohne verifizierbaren Basis-Commit. Export möglich; vor einer Übernahme den Live-Entwurf abgleichen.';
 };
-$('previewNotice').hidden=data.release.complete||!data.publishedPdfs;if(data.edition==='published')$('previewNotice').textContent='Veröffentlichte deutsche Referenz · Übersetzungen und Audio sind noch nicht vollständig.';if(data.edition==='draft')mode='draft';applyAccount();refreshToc();draw(); 
+$('previewNotice').hidden=data.release.complete||!data.publishedPdfs;$('previewNotice').textContent='Übersetzungen und Audio unvollständig';if(data.edition==='draft')mode='draft';applyAccount();refreshToc();draw(); 
 })();

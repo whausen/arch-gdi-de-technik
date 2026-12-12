@@ -1,4 +1,4 @@
-# Version 0.9.0 – GitHub-only
+# Version 0.9.2 – GitHub-only
 
 ## Ziel
 Kein eigener Server, keine zusätzliche Domain, kein Nginx, keine GitHub App, keine eigene Datenbank. Die öffentliche Anwendung läuft als statische Website auf GitHub Pages; GitHub Actions erzeugt HTML, PDF und – nur ausdrücklich beauftragt – Übersetzungen und Audio. GitHub selbst authentifiziert Benutzer beim Commit. Die HTML-Anwendung erhält weder Zugangsdaten noch Schreib-Token.
@@ -25,8 +25,8 @@ ChatGPT nutzt die vorhandene GitHub-Anbindung und `AGENTS.md`, liest den aktuell
 
 ## PDF, Übersetzung und Audio
 - Nach einem Commit erzeugt die Pages-Action die PDF-Fassungen mit der bestehenden zweistufigen Paginierung. Lokale, noch nicht übernommene Änderungen können im Browser gedruckt werden; Seitenzahlen beziehen sich dabei auf die Entwurfsansicht und sind nicht als exakte PDF-Paginierung garantiert. Es ist keine lokale PDF-Serverinstallation erforderlich.
-- Kostenpflichtige KI-Generierung ausschließlich über ausdrücklich gestartete GitHub Actions auf `main` (`generate_ai=true`). Der vorhandene Generator für den veröffentlichten Stand bleibt unverändert; eine separate Generierung des Entwurfsbranches ist noch nicht integriert. Der OpenAI-API-Schlüssel liegt nur in GitHub Secrets, niemals in HTML, JavaScript, Git-Dateien oder im Redaktionsdialog. Für ein öffentliches Repository mit mehreren Schreibberechtigten den Schutz der Secrets und Workflows prüfen. Schreibberechtigte an Workflows müssen vertrauenswürdig sein. Eine separate geschützte Umgebung für den Schlüssel ist eine mögliche weitere Härtung.
-- KI-Ergebnisse werden im Workflow zwischengespeichert. GitHub-Caches können ablaufen; dauerhaft benötigte Ergebnisse sichern. Vollständigkeit ist kein Nachweis fachlicher oder sprachlicher Freigabe. Die 44 übersetzten Abbildungen bleiben Prüfentwürfe.
+- Kostenpflichtige KI-Generierung ausschließlich über ausdrücklich gestartete GitHub Actions auf `main`: `generate_ai=true`, `ai_target=both|published|draft`. Der Generator prüft Seiten- und Glossarprüfsummen und nutzt vorhandene Sprachdaten. Der API-Schlüssel bleibt in GitHub Secrets. Schreibberechtigte an Workflows müssen vertrauenswürdig sein; vor Mehrbenutzerbetrieb main und Workflows schützen, Schlüssel möglichst in eine geschützte Umgebung verschieben.
+- KI-Ergebnisse werden in separaten GitHub-Releases `ai-data-v092-published` und `ai-data-v092-draft` als versionierte ZIP-Assets dauerhaft abgelegt; keine fachlichen Releases. Der Entwurf kann passende Daten der Referenz wiederverwenden. Bei regulären Commits werden Archive nur geladen, nicht kostenpflichtig ergänzt. Vollständigkeit ist kein Nachweis fachlicher oder sprachlicher Freigabe. Die 44 übersetzten Abbildungen bleiben Prüfentwürfe. Archive sind öffentlich, solange das Repository öffentlich ist.
 
 ## Offizielle Versionsfreigabe
 Erst nach dokumentierter Verabschiedung einen Versions-Pull-Request `entwurf/4.2.0` → `main` erstellen. Neue Referenzdaten, Original-PDF/Seitenbilder, Vergleichsbasis, Versionsangaben und die bislang fest auf 83 Referenzseiten ausgelegte Anwendung prüfen und migrieren. Nach Freigabe Tag `v4.2.0` setzen und neuen gemeinsamen Branch `entwurf/4.3.0` anlegen. `versions.json` und Versionsbeschriftungen aktualisieren. Kein automatischer Ein-Klick-Versionswechsel.

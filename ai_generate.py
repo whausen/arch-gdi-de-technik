@@ -27,7 +27,7 @@ def request(path,body):
             if attempt==4: raise
             time.sleep(2**(attempt+1))
 def complete(system,text):
-    r=json.loads(request('chat/completions',{'model':a.translate_model,'messages':[{'role':'system','content':system},{'role':'user','content':text}]}));return r['choices'][0]['message']['content'].strip()+'\n'
+    r=json.loads(request('chat/completions',{'model':a.translate_model,'response_format':{'type':'json_object'},'messages':[{'role':'system','content':system},{'role':'user','content':text}]}));return r['choices'][0]['message']['content'].strip()+'\n'
 def save():
     tmp=manifest.with_suffix('.tmp');tmp.write_text(json.dumps(results,ensure_ascii=False,indent=2));tmp.replace(manifest)
 def structure(s):
@@ -91,6 +91,7 @@ if a.audio:
             e.update(audio='generated/'+fname,audio_hash=af)
         cache[str(n)]=e;save();print(lang,n,'ready',flush=True)
 
+(out/'generation-errors.json').write_text(json.dumps(errors,ensure_ascii=False,indent=2))
 if errors:
     print('\n'.join(errors),flush=True)
-    raise SystemExit(1)
+    print(f'::warning::{len(errors)} Sprachdaten konnten nicht vollständig erzeugt werden; Teilstand wird gesichert.')

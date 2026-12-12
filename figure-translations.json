@@ -5,7 +5,7 @@
     "sourceHash": "ee735e59004c0244f3afb4ca64e3dc73ded935f63d3c1edd95623e9169daf9e3",
     "de": {
       "caption": "Architekturkonzept der GDI-DE – Übersicht über die Architekturdokumente",
-      "alt": "Architekturkonzept der GDI-DE – Übersicht über die Architekturdokumente",
+      "alt": "Drei Ebenen des Architekturkonzepts: grundlegende Architekturdokumente, technische Profile und Festlegungen sowie Handlungsempfehlungen.",
       "file": "assets/images/seite-12-abbildung-02.png",
       "status": "original"
     },
@@ -30,7 +30,7 @@
     "sourceHash": "21c2f77265bd52f1afd55b3c400ba0db7b4fdf6c6bf9355fef9cdc4d98b97e0a",
     "de": {
       "caption": "Notationselemente in einem Zustandsdiagramm",
-      "alt": "Notationselemente in einem Zustandsdiagramm",
+      "alt": "Zustandsdiagramm mit Anfangszustand, zusammengesetztem Zustand, Historien-Zustand sowie Übergängen mit Bedingungen und Ereignissen.",
       "file": "assets/images/seite-14-abbildung-03.png",
       "status": "original"
     },
@@ -55,7 +55,7 @@
     "sourceHash": "11e8cd5cce2069956e0ee61864cc458d0c41f8d3a89b99778e38c8cff94cf13b",
     "de": {
       "caption": "Klassifikation der Standards",
-      "alt": "Klassifikation der Standards",
+      "alt": "Zustandsdiagramm mit den möglichen Übergängen zwischen den Klassifizierungsstufen der Geostandards, darunter unter Beobachtung, grundlegend, optional und auslaufend.",
       "file": "assets/images/seite-15-abbildung-04.png",
       "status": "original"
     },
@@ -80,7 +80,7 @@
     "sourceHash": "873a00a0394dc29f4162dbc1551b8b69183d96db767227dc956f2e717d8b533e",
     "de": {
       "caption": "Schematische Darstellung der Architektur der GDI-DE",
-      "alt": "Schematische Darstellung der Architektur der GDI-DE",
+      "alt": "Nationale und dezentrale Komponenten sind über das Internet durch standardisierte Schnittstellen miteinander verbunden.",
       "file": "assets/images/seite-16-abbildung-05.png",
       "status": "original"
     },
@@ -105,7 +105,7 @@
     "sourceHash": "71ab3e01990feaa1d3296d362887cd2490b641265022ef9ae34675a8e2da345a",
     "de": {
       "caption": "Allgemeines Publish-Find-Bind-Muster",
-      "alt": "Allgemeines Publish-Find-Bind-Muster",
+      "alt": "Ein Anbieter veröffentlicht Ressourcen in einem Katalog. Ein Nutzer sucht im Katalog nach Ressourcen und greift auf die Ressourcen des Anbieters zu.",
       "file": "assets/images/seite-17-abbildung-06.png",
       "status": "original"
     },
@@ -130,7 +130,7 @@
     "sourceHash": "2059fee2a2083c6a8a7f02e5ad7a3a22e5689370a4ec2d7a64466ffdbbd4c325",
     "de": {
       "caption": "Publish-Find-Bind-Muster – übertragen auf die Architektur der GDI-DE",
-      "alt": "Publish-Find-Bind-Muster – übertragen auf die Architektur der GDI-DE",
+      "alt": "Dezentrale Suchdienste stellen Metadaten für Geodatenkatalog.de bereit. Anwendungen suchen nach Ressourcen und nutzen verteilte Geodatendienste.",
       "file": "assets/images/seite-17-abbildung-07.png",
       "status": "original"
     },
@@ -155,7 +155,7 @@
     "sourceHash": "999bd4fb90d73a0c0cc66b9473e1e89f3989a3de4292ea1d15514406f9a26e74",
     "de": {
       "caption": "Zusammenhang zwischen Geodaten mit Daten-Metadaten, Geodatendiensten mit Dienst-Metadaten und Capabilities, die direkt über den entsprechenden Dienst abgefragt werden können",
-      "alt": "Zusammenhang zwischen Geodaten mit Daten-Metadaten, Geodatendiensten mit Dienst-Metadaten und Capabilities, die direkt über den entsprechenden Dienst abgefragt werden können",
+      "alt": "Daten- und Dienst-Metadaten beschreiben die jeweiligen Ressourcen. Capabilities beziehungsweise ein Atom-Feed beschreiben den Dienst.",
       "file": "assets/images/seite-18-abbildung-08.png",
       "status": "original"
     },
@@ -180,7 +180,7 @@
     "sourceHash": "7b4b38a15c131158c83dc3e07edccaaa6fc22c5b389a4734344ce5f1772d92c9",
     "de": {
       "caption": "Kopplung der Geodaten und Geodatendienste über Identifikatoren und Hyperlinks",
-      "alt": "Kopplung der Geodaten und Geodatendienste über Identifikatoren und Hyperlinks",
+      "alt": "Identifikatoren und Hyperlinks verbinden Metadatensätze, Geodatensätze, Geodatendienste und Capabilities.",
       "file": "assets/images/seite-19-abbildung-09.png",
       "status": "original"
     },
@@ -205,7 +205,7 @@
     "sourceHash": "46b3d29b63bc64dc6d458a6b3c169d8b9406c3b4c67fd7ae178af607c2702bb7",
     "de": {
       "caption": "Schematische Abbildung einer Authentifizierungs- und Autorisierungsinfrastruktur (AAI)",
-      "alt": "Schematische Abbildung einer Authentifizierungs- und Autorisierungsinfrastruktur (AAI)",
+      "alt": "Organisationen bilden eine Vertrauensdomäne mit Nutzern, Identity-Providern und Service-Providern zur Authentifizierung und Autorisierung.",
       "file": "assets/images/seite-20-abbildung-10.png",
       "status": "original"
     },
@@ -230,7 +230,7 @@
     "sourceHash": "2e5ac6d097c8c5174e91764371e04febb7a5dd283e84f6ed726fe9520ba5f98e",
     "de": {
       "caption": "Beziehungen zwischen einer nationalen und dezentralen Komponente",
-      "alt": "Beziehungen zwischen einer nationalen und dezentralen Komponente",
+      "alt": "Nationale und dezentrale Komponenten stellen standardisierte Schnittstellen bereit und verwenden Schnittstellen anderer Komponenten.",
       "file": "assets/images/seite-23-abbildung-11.png",
       "status": "original"
     },
@@ -255,7 +255,7 @@
     "sourceHash": "e3bda59f87dbeda3c451357320c5f3c8e0023d8cb8c328433312b92597e45f6e",
     "de": {
       "caption": "Komponentendiagramm Geodatenkatalog.de",
-      "alt": "Komponentendiagramm Geodatenkatalog.de",
+      "alt": "Geoportal.de durchsucht Metadaten über Geodatenkatalog.de, der Metadaten aus dezentralen Komponenten zusammenführt.",
       "file": "assets/images/seite-25-abbildung-12.png",
       "status": "original"
     },
@@ -280,7 +280,7 @@
     "sourceHash": "bb3d5382d6f35f0caba3425b98fb197bf8b56004a86c07095ef9e39923ca11ba",
     "de": {
       "caption": "Komponentendiagramm GDI-DE Testsuite",
-      "alt": "Komponentendiagramm GDI-DE Testsuite",
+      "alt": "Die GDI-DE Testsuite stellt Konformitätsprüfungen für Geodatendienste, Geodaten und Metadaten bereit.",
       "file": "assets/images/seite-26-abbildung-13.png",
       "status": "original"
     },
@@ -305,7 +305,7 @@
     "sourceHash": "b5611363880a5263ebda6210c912c80047355a8f0aad5212dc5e83176d1e937c",
     "de": {
       "caption": "Komponentendiagramm Geoportal.de",
-      "alt": "Komponentendiagramm Geoportal.de",
+      "alt": "Geoportal.de bindet Geodatendienste ein und nutzt Metadaten aus Geodatenkatalog.de.",
       "file": "assets/images/seite-28-abbildung-14.png",
       "status": "original"
     },
@@ -330,7 +330,7 @@
     "sourceHash": "df39c215c02ea4723db6e0dad58ce9d486a0b3a80adf4a2f723d4fd2711edffd",
     "de": {
       "caption": "Komponentendiagramm GDI-DE Registry",
-      "alt": "Komponentendiagramm GDI-DE Registry",
+      "alt": "Die GDI-DE Registry stellt Registerinhalte für Geodaten- und Dienstekomponenten bereit und unterstützt deren Pflege.",
       "file": "assets/images/seite-29-abbildung-15.png",
       "status": "original"
     },
@@ -355,7 +355,7 @@
     "sourceHash": "f37882564943b1c676ccda0c4c27ce44780814b8364e5a5af06e253a151a6fcb",
     "de": {
       "caption": "Komponentendiagramm GDI-DE Monitor",
-      "alt": "Komponentendiagramm GDI-DE Monitor",
+      "alt": "Der GDI-DE Monitor nutzt Metadaten und führt Prüfungen über die GDI-DE Testsuite durch.",
       "file": "assets/images/seite-30-abbildung-16.png",
       "status": "original"
     },
@@ -380,7 +380,7 @@
     "sourceHash": "beb9836dbcd188264c7a692016a58744e2259fa8ba1b884ed4bd7668b67b8b23",
     "de": {
       "caption": "Vereinfachte Darstellung von Kernprozess und Rollen in der GDI-DE",
-      "alt": "Vereinfachte Darstellung von Kernprozess und Rollen in der GDI-DE",
+      "alt": "Die Prozesse Bereitstellen, Suchen und Einbinden von Geodaten sind nationalen, dezentralen und nutzenden Organisationen zugeordnet.",
       "file": "assets/images/seite-35-abbildung-17.png",
       "status": "original"
     },
@@ -405,7 +405,7 @@
     "sourceHash": "86071f148f05585ca019b34f3a0255114d4d1b93fdebd27779002d185b33fdcf",
     "de": {
       "caption": "Spezialisierung nationaler und dezentraler Anbieterrollen",
-      "alt": "Spezialisierung nationaler und dezentraler Anbieterrollen",
+      "alt": "Hierarchie der Anbieterrollen für nationale Komponenten und Dezentrale Technische Komponenten.",
       "file": "assets/images/seite-36-abbildung-18.png",
       "status": "original"
     },
@@ -430,7 +430,7 @@
     "sourceHash": "16c5acb5dcdb848697145233e8253a364b39f505c3e75ebcd15277174de2b7e6",
     "de": {
       "caption": "UML Sequenzdiagramm zur Beschreibung von Interaktionen",
-      "alt": "UML Sequenzdiagramm zur Beschreibung von Interaktionen",
+      "alt": "UML-Sequenzdiagramm mit zwei Beteiligten, alternativen Abläufen, Nachrichten, Antworten und Selbstaufrufen.",
       "file": "assets/images/seite-37-abbildung-19.png",
       "status": "original"
     },
@@ -455,7 +455,7 @@
     "sourceHash": "c1f0cc00ecd68ccfe021055f60316aa314809a0a13c115373a945edc4dc59ac2",
     "de": {
       "caption": "Sequenzdiagramm „Geodaten bereitstellen“",
-      "alt": "Sequenzdiagramm „Geodaten bereitstellen“",
+      "alt": "Zehn Schritte zur Bereitstellung von Geodaten, darunter Registrierung, Speicherung, Konformitätsprüfung, Zugriffsrechte und Veröffentlichung von Metadaten.",
       "file": "assets/images/seite-39-abbildung-20.png",
       "status": "original"
     },
@@ -480,7 +480,7 @@
     "sourceHash": "f25a15f5abac1b24abd88dca6338ed90f4132bd1d9128d68d1a89c7bd0ede8ba",
     "de": {
       "caption": "Sequenzdiagramm „Metadaten zentral bereitstellen“",
-      "alt": "Sequenzdiagramm „Metadaten zentral bereitstellen“",
+      "alt": "Konformitätsprüfung, Festlegung des Abrufintervalls und wiederkehrender Abruf der Metadaten durch Geodatenkatalog.de.",
       "file": "assets/images/seite-41-abbildung-21.png",
       "status": "original"
     },
@@ -505,7 +505,7 @@
     "sourceHash": "b4606df5e5cd13a1d3fa90a544592cae8dd0e0d6b8655bc6d420c2156a73d6e7",
     "de": {
       "caption": "Sequenzdiagramm „Geodaten suchen“",
-      "alt": "Sequenzdiagramm „Geodaten suchen“",
+      "alt": "Geoportal.de erstellt einen Suchindex. Nutzer geben Suchbegriffe ein, Systeme stellen CSW-Anfragen.",
       "file": "assets/images/seite-42-abbildung-22.png",
       "status": "original"
     },
@@ -530,7 +530,7 @@
     "sourceHash": "77ca03fbe2561924253d8282d074149c3a6425d71e12043e700b9f27848e7f27",
     "de": {
       "caption": "Sequenzdiagramm „Geodaten einbinden“",
-      "alt": "Sequenzdiagramm „Geodaten einbinden“",
+      "alt": "Menschen greifen über Geoportal.de auf einen Geodatensatz zu; Systeme rufen einen Geodatendienst direkt auf.",
       "file": "assets/images/seite-43-abbildung-23.png",
       "status": "original"
     },

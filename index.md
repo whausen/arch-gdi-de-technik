@@ -30,7 +30,7 @@ Dieses Dokument gibt eine Übersicht über die technischen Aspekte der Architekt
 
 ## Dokumentinformationen
 
-|  |  |
+| Merkmal | Angabe |
 | --- | --- |
 | Bezeichnung | Architektur der GDI-DE – Technik |
 | Autor | Arbeitskreis Architektur |
@@ -104,7 +104,7 @@ Die Autorinnen und Autoren danken den vielen Personen und Institutionen, die am 
 
 <a id="abkuerzungsverzeichnis"></a>
 
-|  |  |
+| Abkürzung | Bedeutung |
 | --- | --- |
 | 3DPS | 3D Portrayal Service |
 | AAA | AFIS-ALKIS-ATKIS-Anwendungsschema für Geobasisdaten |
@@ -138,7 +138,7 @@ Die Autorinnen und Autoren danken den vielen Personen und Institutionen, die am 
 
 <!-- Originalseite 8 -->
 
-|  |  |
+| Abkürzung | Bedeutung |
 | --- | --- |
 | GIF | Graphics Interchange Format |
 | GML | Geography Markup Language |
@@ -173,7 +173,7 @@ Die Autorinnen und Autoren danken den vielen Personen und Institutionen, die am 
 
 <!-- Originalseite 9 -->
 
-|  |  |
+| Abkürzung | Bedeutung |
 | --- | --- |
 | OSI | Open Systems Interconnection Model / OSI-Referenzmodell |
 | OWS | OGC Web Services |
@@ -210,7 +210,7 @@ Die Autorinnen und Autoren danken den vielen Personen und Institutionen, die am 
 
 <!-- Originalseite 10 -->
 
-|  |  |
+| Abkürzung | Bedeutung |
 | --- | --- |
 | XML | eXtensible Markup Language |
 | XSD | XML Schema Definition Language |
@@ -245,7 +245,7 @@ Das Architekturkonzept der GDI-DE ist – wie in [Abbildung 1](#xref-abbildung-1
 
 Die technischen Aspekte der Architektur der GDI-DE betreffen insbesondere das Zusammenspiel und die Weiterentwicklung von IT-Systemen unterschiedlicher Betreiber im Netz, das nur unter Einhaltung technischer Standards funktionieren kann. Die systematische Klassifizierung von Standards soll Akteure der GDI-DE in die Lage versetzen, ihre IT-Systeme funktionsfähig einzurichten und zu nutzen. Für die erfolgreiche Partizipation an der GDI-DE ist das Architekturkonzept bei Ausschreibungen oder Eigenentwicklungen zu berücksichtigen. Das Architekturkonzept der GDI-DE wird durch das Lenkungsgremium GDI-DE unter Beteiligung von Bund, Ländern und Kommunen beschlossen. Der IT-Planungsrat erhält durch regelmäßige Berichte des Lenkungsgremiums GDI-DE Kenntnis von den Entwicklungen und Maßnahmen in der GDI-DE. Eine Unterstützung des o. g. Mandatsträgers erfolgt durch die Koordinierungsstelle GDI-DE (Kst. GDI-DE).
 
-![Originalabbildung, Seite 12](assets/images/seite-12-abbildung-02.png)
+![Drei Ebenen des Architekturkonzepts: grundlegende Architekturdokumente, technische Profile und Festlegungen sowie Handlungsempfehlungen.](assets/images/seite-12-abbildung-02.png)
 
 *Abbildung 1: Architekturkonzept der GDI-DE – Übersicht über die Architekturdokumente*
 
@@ -311,7 +311,7 @@ Bereits klassifizierte sowie neue Geostandards werden jährlich nach dem aktuell
 
 Zur Wahrung der Investitionssicherheit werden als GDI-DE-grundlegend klassifizierte Geostandards in der Regel langfristig beibehalten. In einer Wiederbewertung kann lediglich festgelegt werden, dass sie ggf. nicht mehr empfohlen werden (GDI-DE-auslaufend).
 
-![Originalabbildung, Seite 14](assets/images/seite-14-abbildung-03.png)
+![Zustandsdiagramm mit Anfangszustand, zusammengesetztem Zustand, Historien-Zustand sowie Übergängen mit Bedingungen und Ereignissen.](assets/images/seite-14-abbildung-03.png)
 
 *Abbildung 2: Notationselemente in einem Zustandsdiagramm*
 
@@ -329,7 +329,7 @@ ein Zustandsübergang auch auf den gleichen Zustand zurückführen. Bei zusammen
 
 Im Zustandsdiagramm in [Abbildung 3](#xref-abbildung-3 "gdi-xref") wird dargestellt, welche Klassifizierungszustände ein Standard im Rahmen der Fortschreibung der Architektur einnehmen kann. So kann ein neuer Standard in der Architektur der GDI-DE initial nur „unter Beobachtung“, „optional“ oder „grundlegend“ eingestuft werden. Bei einer Neubewertung der Geostandards kann eine Änderung der Klassifizierung nur entlang der definierten Zustandsübergänge stattfinden, also kann beispielsweise ein „grundlegender“ Standard nur als „auslaufend“ oder wieder als „grundlegend“ klassifiziert werden.
 
-![Originalabbildung, Seite 15](assets/images/seite-15-abbildung-04.png)
+![Zustandsdiagramm mit den möglichen Übergängen zwischen den Klassifizierungsstufen der Geostandards, darunter unter Beobachtung, grundlegend, optional und auslaufend.](assets/images/seite-15-abbildung-04.png)
 
 *Abbildung 3: Klassifikation der Standards*
 
@@ -353,7 +353,7 @@ Das Konzept der dienstorientierten Architektur (engl. service-oriented architect
 
 Geodatendienste können unterschiedliche Datenquellen (z. B. Datenbanken) so anbinden, dass die Geodaten über die standardisierten Schnittstellen der Dienste interoperabel im Internet bereitgestellt werden. Die Vorgaben der Architektur der GDI-DE enden auf der Schnittstellenebene, die Umsetzung einer Schnittstellendefinition in Software ist nicht Gegenstand der Architektur.
 
-![Originalabbildung, Seite 16](assets/images/seite-16-abbildung-05.png)
+![Nationale und dezentrale Komponenten sind über das Internet durch standardisierte Schnittstellen miteinander verbunden.](assets/images/seite-16-abbildung-05.png)
 
 *Abbildung 4: Schematische Darstellung der Architektur der GDI-DE*
 
@@ -375,7 +375,7 @@ Das Konzept der dienstorientierten Architektur bildet die technische Grundlage, 
 
 Anhand des Suchergebnisses kann der Anwender (Consumer) die gefundenen Ressourcen (zum Beispiel Geodaten bzw. Geodatendienste) des Anbieters (Provider) ansprechen und entsprechend der bereitgestellten Funktionalität und unter Berücksichtigung definierter Nutzungsbedingungen verwenden (bind).
 
-![Originalabbildung, Seite 17](assets/images/seite-17-abbildung-06.png)
+![Ein Anbieter veröffentlicht Ressourcen in einem Katalog. Ein Nutzer sucht im Katalog nach Ressourcen und greift auf die Ressourcen des Anbieters zu.](assets/images/seite-17-abbildung-06.png)
 
 *Abbildung 5: Allgemeines Publish-Find-Bind-Muster*
 
@@ -383,7 +383,7 @@ Anhand des Suchergebnisses kann der Anwender (Consumer) die gefundenen Ressource
 
 Die Übertragung des Publish-Find-Bind-Musters auf die Architektur der GDI-DE wird in [Abbildung 6](#xref-abbildung-6 "gdi-xref") schematisch dargestellt. Eine wesentliche Rolle spielen die dezentralen Suchdienste sowie der gemeinsame zentrale Suchdienst Geodatenkatalog.de (vgl. [Kapitel 3.3](#abschnitt-3-3 "gdi-xref")), in dem der gemeinsame Suchdatenbestand aufgebaut wird.
 
-![Originalabbildung, Seite 17](assets/images/seite-17-abbildung-07.png)
+![Dezentrale Suchdienste stellen Metadaten für Geodatenkatalog.de bereit. Anwendungen suchen nach Ressourcen und nutzen verteilte Geodatendienste.](assets/images/seite-17-abbildung-07.png)
 
 *Abbildung 6: Publish-Find-Bind-Muster – übertragen auf die Architektur der GDI-DE*
 
@@ -401,7 +401,7 @@ Ein wesentlicher Baustein, um das Publish-Find-Bind-Muster erfolgreich umzusetze
 
 Ein Geodatensatz kann über einen oder mehrere Geodatendienste bereitgestellt werden. Jeder Datensatz und jeder Dienst ist dabei mit Metadaten beschrieben, damit er für die Suche in einem Katalog veröffentlicht werden kann. Ein Geodatendienst besitzt, zusätzlich zu seiner Metadatenbeschreibung im Katalog, eine technische Beschreibung seiner Funktionalitäten in Form eines Capabilities-Dokuments, welches im Bind-Schritt verarbeitet wird (vgl. [Abbildung 7](#xref-abbildung-7 "gdi-xref")).
 
-![Originalabbildung, Seite 18](assets/images/seite-18-abbildung-08.png)
+![Daten- und Dienst-Metadaten beschreiben die jeweiligen Ressourcen. Capabilities beziehungsweise ein Atom-Feed beschreiben den Dienst.](assets/images/seite-18-abbildung-08.png)
 
 *Abbildung 7: Zusammenhang zwischen Geodaten mit Daten-Metadaten, Geodatendiensten mit Dienst-Metadaten und Capabilities, die direkt über den entsprechenden Dienst abgefragt werden können*
 
@@ -413,7 +413,7 @@ Aus Sicht eines Geodatensatzes ist i.d.R. nicht erkennbar, über welche Geodaten
 
 <!-- Originalseite 19 -->
 
-![Originalabbildung, Seite 19](assets/images/seite-19-abbildung-09.png)
+![Identifikatoren und Hyperlinks verbinden Metadatensätze, Geodatensätze, Geodatendienste und Capabilities.](assets/images/seite-19-abbildung-09.png)
 
 *Abbildung 8: Kopplung der Geodaten und Geodatendienste über Identifikatoren und Hyperlinks*
 
@@ -431,7 +431,7 @@ Eine Entkopplung der Authentifizierungsfunktion von der Autorisierungsfunktion s
 
 <!-- Originalseite 20 -->
 
-![Originalabbildung, Seite 20](assets/images/seite-20-abbildung-10.png)
+![Organisationen bilden eine Vertrauensdomäne mit Nutzern, Identity-Providern und Service-Providern zur Authentifizierung und Autorisierung.](assets/images/seite-20-abbildung-10.png)
 
 *Abbildung 9: Schematische Abbildung einer Authentifizierungs- und Autorisierungsinfrastruktur (AAI)*
 
@@ -500,7 +500,7 @@ Bündelung aller Funktionen, die dem Schutz vor unberechtigtem Zugriff auf Geoda
 
 <!-- Originalseite 23 -->
 
-|  |  |
+| Komponente | Beschreibung |
 | --- | --- |
 | Langzeitspeicherkomponenten | Komponenten, die eine revisionssichere Aufbewahrung, Erhaltung und Wiedernutzbarmachung von älteren, nicht mehr regelmäßig verwendeten elektronischen Dokumenten/Geodaten ermöglichen. |
 
@@ -523,7 +523,7 @@ Nationale und dezentrale Komponenten stehen in definierten Arten von Beziehungen
 
 *[Abbildung 10](#xref-abbildung-10 "gdi-xref") beschreibt die verwendete Notation für die Darstellung der Beziehungen zwischen den beiden grundlegenden Komponentenarten der GDI-DE. In gleicher Weise wirken auch die Beziehungen zwischen zwei dezentralen oder zwei nationalen Komponenten.*
 
-![Originalabbildung, Seite 23](assets/images/seite-23-abbildung-11.png)
+![Nationale und dezentrale Komponenten stellen standardisierte Schnittstellen bereit und verwenden Schnittstellen anderer Komponenten.](assets/images/seite-23-abbildung-11.png)
 
 *Abbildung 10: Beziehungen zwischen einer nationalen und dezentralen Komponente*
 
@@ -565,7 +565,7 @@ Der Geodatenkatalog.de wird u. a. im Geoportal.de für die Recherche genutzt sow
 
 ##### 3.3.1.2 Schnittstellen
 
-![Originalabbildung, Seite 25](assets/images/seite-25-abbildung-12.png)
+![Geoportal.de durchsucht Metadaten über Geodatenkatalog.de, der Metadaten aus dezentralen Komponenten zusammenführt.](assets/images/seite-25-abbildung-12.png)
 
 *Abbildung 11: Komponentendiagramm Geodatenkatalog.de*
 
@@ -622,7 +622,7 @@ Mit Hilfe der GDI-DE Testsuite können Metadaten, Geodaten und Geodatendienste h
 
 ##### 3.3.2.2 Schnittstellen
 
-![Originalabbildung, Seite 26](assets/images/seite-26-abbildung-13.png)
+![Die GDI-DE Testsuite stellt Konformitätsprüfungen für Geodatendienste, Geodaten und Metadaten bereit.](assets/images/seite-26-abbildung-13.png)
 
 *Abbildung 12: Komponentendiagramm GDI-DE Testsuite*
 
@@ -700,7 +700,7 @@ Das Geoportal.de bietet als Plattform einen zentralen Zugang zu den Daten und Di
 
 ##### 3.3.3.2 Schnittstellen
 
-![Originalabbildung, Seite 28](assets/images/seite-28-abbildung-14.png)
+![Geoportal.de bindet Geodatendienste ein und nutzt Metadaten aus Geodatenkatalog.de.](assets/images/seite-28-abbildung-14.png)
 
 *Abbildung 13: Komponentendiagramm Geoportal.de*
 
@@ -758,7 +758,7 @@ Die GDI-DE Registry verwaltet Informationen, die mehrfach in der GDI-DE verwende
 
 ##### 3.3.4.2 Schnittstellen
 
-![Originalabbildung, Seite 29](assets/images/seite-29-abbildung-15.png)
+![Die GDI-DE Registry stellt Registerinhalte für Geodaten- und Dienstekomponenten bereit und unterstützt deren Pflege.](assets/images/seite-29-abbildung-15.png)
 
 *Abbildung 14: Komponentendiagramm GDI-DE Registry*
 
@@ -825,7 +825,7 @@ Der GDI-DE Monitor ist eine Komponente zur Unterstützung des Qualitätsmonitori
 
 ##### 3.3.5.2 Schnittstellen
 
-![Originalabbildung, Seite 30](assets/images/seite-30-abbildung-16.png)
+![Der GDI-DE Monitor nutzt Metadaten und führt Prüfungen über die GDI-DE Testsuite durch.](assets/images/seite-30-abbildung-16.png)
 
 *Abbildung 15: Komponentendiagramm GDI-DE Monitor*
 
@@ -1017,7 +1017,7 @@ Aus den definierten Grundsätzen der GDI-DE  ([Arbeitskreis Architektur der GDI-
 
 Für die Beschreibung der erforderlichen Interaktionen zwischen nationalen und dezentralen Komponenten wird zunächst der Kernprozess der GDI-DE sehr abstrakt in einem Anwendungsfalldiagramm beschrieben (vgl. [Abbildung 16](#xref-abbildung-16 "gdi-xref")).
 
-![Originalabbildung, Seite 35](assets/images/seite-35-abbildung-17.png)
+![Die Prozesse Bereitstellen, Suchen und Einbinden von Geodaten sind nationalen, dezentralen und nutzenden Organisationen zugeordnet.](assets/images/seite-35-abbildung-17.png)
 
 *Abbildung 16: Vereinfachte Darstellung von Kernprozess und Rollen in der GDI-DE*
 
@@ -1043,7 +1043,7 @@ Bind“ abgeleitet: Für Geodaten und Geodatendienste werden Metadaten erstellt 
 
 Die Rollen für Anbieter/innen nationaler sowie dezentraler Komponenten können sich genauer spezialisieren, siehe [Abbildung 17](#xref-abbildung-17 "gdi-xref").
 
-![Originalabbildung, Seite 36](assets/images/seite-36-abbildung-18.png)
+![Hierarchie der Anbieterrollen für nationale Komponenten und Dezentrale Technische Komponenten.](assets/images/seite-36-abbildung-18.png)
 
 *Abbildung 17: Spezialisierung nationaler und dezentraler Anbieterrollen*
 
@@ -1055,7 +1055,7 @@ Die Rollen für Anbieter/innen nationaler sowie dezentraler Komponenten können 
 
 Nachfolgend werden die Interaktionen zwischen den Beteiligten sowie zwischen den Nationalen Technischen und den Dezentralen Technischen Komponenten im Hinblick auf das Erreichen des oben genannten Hauptziels detaillierter durch Soll-Prozesse in Form von Sequenzdiagrammen erläutert. Nachfolgende [Abbildung 18](#xref-abbildung-18 "gdi-xref") beschreibt die verwendete Notation.
 
-![Originalabbildung, Seite 37](assets/images/seite-37-abbildung-19.png)
+![UML-Sequenzdiagramm mit zwei Beteiligten, alternativen Abläufen, Nachrichten, Antworten und Selbstaufrufen.](assets/images/seite-37-abbildung-19.png)
 
 *Abbildung 18: UML Sequenzdiagramm zur Beschreibung von Interaktionen*
 
@@ -1124,7 +1124,7 @@ Die erstellten Metadaten werden vom dezentralen Anbieter mit Hilfe der GDI-DE Te
 
 <!-- Originalseite 39 -->
 
-![Originalabbildung, Seite 39](assets/images/seite-39-abbildung-20.png)
+![Zehn Schritte zur Bereitstellung von Geodaten, darunter Registrierung, Speicherung, Konformitätsprüfung, Zugriffsrechte und Veröffentlichung von Metadaten.](assets/images/seite-39-abbildung-20.png)
 
 *Abbildung 19: Sequenzdiagramm „Geodaten bereitstellen“*
 
@@ -1168,7 +1168,7 @@ Der Verantwortliche für den Geodatenkatalog.de registriert die dezentrale Metad
 
 <!-- Originalseite 41 -->
 
-![Originalabbildung, Seite 41](assets/images/seite-41-abbildung-21.png)
+![Konformitätsprüfung, Festlegung des Abrufintervalls und wiederkehrender Abruf der Metadaten durch Geodatenkatalog.de.](assets/images/seite-41-abbildung-21.png)
 
 *Abbildung 20: Sequenzdiagramm „Metadaten zentral bereitstellen“*
 
@@ -1194,7 +1194,7 @@ D.h. für das INSPIRE-Monitoring werden nur Ressourcen erfasst, die mit Metadate
 
 Der Rechercheprozess beschreibt, wie Nutzende, d. h. ein Mensch oder ein System, nach Geodaten in der GDI-DE suchen können.
 
-![Originalabbildung, Seite 42](assets/images/seite-42-abbildung-22.png)
+![Geoportal.de erstellt einen Suchindex. Nutzer geben Suchbegriffe ein, Systeme stellen CSW-Anfragen.](assets/images/seite-42-abbildung-22.png)
 
 *Abbildung 21: Sequenzdiagramm „Geodaten suchen“*
 
@@ -1244,7 +1244,7 @@ Das System setzt eine Suchanfrage auf dem Geodatenkatalog.de ab und erhält eine
 
 Dieser Prozess beschreibt grob, wie ein gefundener Datensatz ausgeliefert und eingebunden werden kann. Dabei wird beim Nutzenden zwischen Mensch und System unterschieden. Bei zugriffsgeschützten Geodatendiensten schließt sich eine Authentifizierung und Autorisierung vor der Auslieferung an. Ein möglicher Ablauf der Interaktion für zugriffsgeschützte Geodatendienste wird im „Konzept einer Zugriffskontrolle für die GDI-DE“ ([Kst. GDI-DE, 2009](#lit-024 "gdi-xref")) beschrieben.
 
-![Originalabbildung, Seite 43](assets/images/seite-43-abbildung-23.png)
+![Menschen greifen über Geoportal.de auf einen Geodatensatz zu; Systeme rufen einen Geodatendienst direkt auf.](assets/images/seite-43-abbildung-23.png)
 
 *Abbildung 22: Sequenzdiagramm „Geodaten einbinden“*
 
@@ -1410,7 +1410,7 @@ Die einzelnen Aspekte, auch Interoperabilitätselemente genannt, können grunds�
 
 <!-- Originalseite 49 -->
 
-|  |  |
+| Interoperabilitätselement | Beschreibung |
 | --- | --- |
 |  | ten) und in welchen Registries geführt werden; Informationen in Registern werden in aller Regel nie gelöscht, da sie aus existierenden Daten referenziert werden. |
 | Räumliche und zeitliche Modellierung | Angaben, wie räumliche und zeitliche Sachverhalte in Objekten beschrieben werden; dies umfasst auch Festlegungen zu den verschiedenen Repräsentierungen als Vektordaten, Coverages (z. B. Rasterdaten) oder Beobachtungen/Messungen |

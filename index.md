@@ -571,7 +571,7 @@ Der Geodatenkatalog.de wird u. a. im Geoportal.de für die Recherche genutzt sow
 
 <a id="xref-abbildung-11"></a>
 
-| Name der Schnittstelle Art |  | Beschreibung | Standard |
+| Name der Schnittstelle | Art | Beschreibung | Standard |
 | --- | --- | --- | --- |
 | Metadaten einsammeln | benötigt | Metadaten dezentraler Metadatenkomponenten werden über mehrere „Catalogue Service“-Schnittstellen (CSW) eingesammelt | vgl. [Kapitel 5.4.2](#abschnitt-5-4-2 "gdi-xref") und [6.2](#abschnitt-6-2 "gdi-xref") |
 | Metadaten anbieten | stellt bereit | Anwendungen und Dienste können über „Catalogue Service“-Schnittstellen (CSW) im Gesamtmetadatenbestand suchen | vgl. [Kapitel 5.4.2](#abschnitt-5-4-2 "gdi-xref") und [6.2](#abschnitt-6-2 "gdi-xref") |
@@ -764,7 +764,7 @@ Die GDI-DE Registry verwaltet Informationen, die mehrfach in der GDI-DE verwende
 
 <a id="xref-abbildung-14"></a>
 
-| Name der Schnittstelle Art |  | Beschreibung | Standard |
+| Name der Schnittstelle | Art | Beschreibung | Standard |
 | --- | --- | --- | --- |
 | Registerinhalt pflegen | stellt bereit | Nutzerschnittstelle (GUI) zur Pflege der Inhalte | vgl. [Kapitel 6.1](#abschnitt-6-1 "gdi-xref") |
 | Registerinhalt anbieten | stellt bereit | Inhalte werden über persistente URLs identifiziert | vgl. [Kapitel 6.1](#abschnitt-6-1 "gdi-xref") |

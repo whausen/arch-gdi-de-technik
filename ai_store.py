@@ -37,7 +37,7 @@ def load(e):
                     (generated/n).write_bytes(z.read(n))
             return records
 def merge(current,candidate):
-    src=pages(root); ghh=glossary_hash(root); th=toc_hash(root); wr=english_revision(root); pr=pronunciation_revision(root)
+    src=pages(root); ghh=glossary_hash(root); th=toc_hash(root); wr=english_revision(root); pr=pronunciation_revision(root); dr=pronunciation_revision(root,'de')
     for lang in ('de','en','fr'):
         target=current.setdefault(lang,{})
         for n,v in candidate.get(lang,{}).items():
@@ -48,6 +48,7 @@ def merge(current,candidate):
                 audio=e.get('audio','')
                 ok=audio.startswith('generated/') and valid(audio[10:]) and (root/audio).is_file()
                 if n in ('4','5','6') and '<!-- gdi-toc -->' in src[n]:ok=ok and e.get('toc_source_hash')==th
+                if lang=='de' and dr:ok=ok and e.get('audio_pronunciation_revision')==dr
                 return int(bool(e.get('markdown')) or lang=='de')+2*int(ok)+ (8*int(e.get('wording_revision')==wr)+4*int(e.get('audio_wording_revision')==wr and e.get('audio_pronunciation_revision')==pr) if lang=='en' and wr else 0)
             if score(v)>score(existing):target[n]=v
     return current

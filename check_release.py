@@ -6,8 +6,8 @@ LANGS=('de','en','fr')
 def english_revision(root):
     p=root/'translation-rules-en.json'
     return hashlib.sha256(json.dumps(json.loads(p.read_text()),ensure_ascii=False,sort_keys=True).encode()).hexdigest() if p.exists() else None
-def pronunciation_revision(root):
-    p=root/'pronunciation-en.json'
+def pronunciation_revision(root, lang='en'):
+    p=root/f'pronunciation-{lang}.json'
     return hashlib.sha256(json.dumps(json.loads(p.read_text()),ensure_ascii=False,sort_keys=True).encode()).hexdigest() if p.exists() else None
 def pages(root=ROOT):
     md=(root/'index.md').read_text(); ms=list(re.finditer(r'^<a id="seite-(\d+)"></a>\s*\n\s*<!-- Originalseite \1 -->\s*\n?',md,re.M))
@@ -19,7 +19,7 @@ def toc_hash(root=ROOT):
     headings=[re.findall(r'^#{1,6}[ \t]+(.+)$',s,re.M) for n,s in pages(root).items() if n not in ('5','6')]
     return hashlib.sha256(json.dumps(headings,ensure_ascii=False).encode()).hexdigest()
 def report(root=ROOT, probe=False):
-    src=pages(root); gh=glossary_hash(root); result=json.loads((root/'generated/results.json').read_text()); counts={}; missing=[]; th=toc_hash(root); wr=english_revision(root); pr=pronunciation_revision(root)
+    src=pages(root); gh=glossary_hash(root); result=json.loads((root/'generated/results.json').read_text()); counts={}; missing=[]; th=toc_hash(root); wr=english_revision(root); pr=pronunciation_revision(root); dr=pronunciation_revision(root,'de')
     for l in LANGS:
         t=a=0
         for n,s in src.items():
@@ -31,6 +31,7 @@ def report(root=ROOT, probe=False):
             audio=current and translated and bool(e.get('audio_hash')) and bool(re.fullmatch(r'generated/'+l+r'-'+n.zfill(2)+r'-[a-f0-9]{12}\.mp3',p)) and f.is_file() and f.stat().st_size>100
             if n in ('4','5','6') and '<!-- gdi-toc -->' in s: audio=audio and e.get('toc_source_hash')==th
             if l=='en' and wr:audio=audio and e.get('audio_wording_revision')==wr and e.get('audio_pronunciation_revision')==pr
+            if l=='de' and dr:audio=audio and e.get('audio_pronunciation_revision')==dr
             if audio and probe:
                 x=subprocess.run(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=codec_name','-of','csv=p=0',str(f)],capture_output=True,text=True); audio=x.returncode==0 and 'mp3' in x.stdout
             a+=audio

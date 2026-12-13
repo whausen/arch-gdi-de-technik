@@ -43,4 +43,14 @@ class Segments(unittest.TestCase):
         self.assertTrue(problems('Geodaten','spacial data'))
         self.assertEqual(english_context(root,{})['__english_rules__']['terms']['Kst. GDI-DE'],'Coordination Office SDI Germany')
         self.assertEqual(len(rule_hash(root)),64)
+    def test_german_pronunciation(self):
+        import json,re
+        from pathlib import Path
+        from check_release import pronunciation_revision
+        root=Path(__file__).resolve().parent
+        terms=json.loads((root/'pronunciation-de.json').read_text())
+        pattern=r'(?<!\w)(?:'+'|'.join(map(re.escape,sorted(terms,key=len,reverse=True)))+r')(?!\w)'
+        result=re.sub(pattern,lambda m:terms[m[0]],'NGIS 2.0, GDI-DE und HTTPS; DIGITAL')
+        self.assertEqual(result,'Enn Giss zwei Punkt null, Geh Deh Ih, Deh Eh und Hah Teh Teh Peh Ess; DIGITAL')
+        self.assertEqual(len(pronunciation_revision(root,'de')),64)
 if __name__=='__main__':unittest.main()

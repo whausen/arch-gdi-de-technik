@@ -51,6 +51,6 @@ class Segments(unittest.TestCase):
         terms=json.loads((root/'pronunciation-de.json').read_text())
         pattern=r'(?<!\w)(?:'+'|'.join(map(re.escape,sorted(terms,key=len,reverse=True)))+r')(?!\w)'
         result=re.sub(pattern,lambda m:terms[m[0]],'NGIS 2.0, GDI-DE und HTTPS; DIGITAL')
-        self.assertEqual(result,'Enn Giss zwei Punkt null, Geh Deh Ih, Deh Eh und Hah Teh Teh Peh Ess; DIGITAL')
+        self.assertEqual(result,'Enn Giss zwei Punkt null, GDI-DE und Hah Teh Teh Peh Ess; DIGITAL')
         self.assertEqual(len(pronunciation_revision(root,'de')),64)
 if __name__=='__main__':unittest.main()

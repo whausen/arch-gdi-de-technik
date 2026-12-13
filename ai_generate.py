@@ -84,7 +84,12 @@ if a.audio:
                 text={'de':'Inhaltsverzeichnis','en':'Table of contents','fr':'Table des matières'}[lang]+'. '+'. '.join(headings[start:end])
                 if lang in ('de','en'):text=pronounce(text,lang)
                 e['toc_source_hash']=toc_hash(P)
-            af=digest([text,gloss,a.tts_model,a.voice,lang]); fname=f'{lang}-{n:02d}-{af[:12]}.mp3'
+            instructions='Read naturally in '+{'de':'German','en':'English','fr':'French'}[lang]+'. Professional, clear, calm technical narration. Pronounce spelled-out initials separately.'
+            audio_key=[text,gloss,a.tts_model,a.voice,lang]
+            if lang=='de' and 'GDI-DE' in text:
+                instructions+=" Sprich GDI-DE als fünf deutsche Einzelbuchstaben aus, G, D und I flüssig hintereinander, dann D und E mit einer nur minimalen Sprechpause. Keine übertriebene Betonung und keine englischen Buchstabennamen."
+                audio_key.append(instructions)
+            af=digest(audio_key); fname=f'{lang}-{n:02d}-{af[:12]}.mp3'
             if not (out/fname).exists() or (out/fname).stat().st_size<=100:
                 chunks=[]; part=''
                 for word in text.split():
@@ -95,7 +100,7 @@ if a.audio:
                 with tempfile.TemporaryDirectory() as tmp:
                     files=[]
                     for i,chunk in enumerate(chunks):
-                        b=request('audio/speech',{'model':a.tts_model,'voice':a.voice,'input':chunk,'response_format':'mp3','instructions':'Read naturally in '+{'de':'German','en':'English','fr':'French'}[lang]+'. Professional, clear, calm technical narration. Pronounce spelled-out initials separately.'}); f=pathlib.Path(tmp)/f'{i:03}.mp3';f.write_bytes(b);files.append(f)
+                        b=request('audio/speech',{'model':a.tts_model,'voice':a.voice,'input':chunk,'response_format':'mp3','instructions':instructions}); f=pathlib.Path(tmp)/f'{i:03}.mp3';f.write_bytes(b);files.append(f)
                     if len(files)==1:(out/(fname+'.tmp')).write_bytes(files[0].read_bytes());(out/(fname+'.tmp')).replace(out/fname)
                     else:
                         listing=pathlib.Path(tmp)/'list.txt';listing.write_text(''.join(f"file '{f.name}'\n" for f in files));subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',str(listing),'-c:a','libmp3lame',str(out/('tmp-'+fname))],check=True);(out/('tmp-'+fname)).replace(out/fname)

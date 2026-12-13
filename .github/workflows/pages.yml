@@ -163,6 +163,43 @@ jobs:
           GDI_EDITION=draft GDI_SOURCE_COMMIT=$(git rev-parse HEAD) python build.py --published-pdfs --output ../site/entwurf/index.html
           python generate_pdfs.py --out ../site/entwurf
           test -s ../site/entwurf/Entwurf.pdf
+      - name: Veröffentlichungspaket auf aktuelle Sprachdateien begrenzen
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          site = pathlib.Path('site')
+          for edition in (site, site / 'entwurf'):
+              if not (edition / 'coverage.json').is_file():
+                  continue
+              coverage = json.loads((edition / 'coverage.json').read_text())
+              generated = edition / 'generated'
+              records = json.loads((generated / 'results.json').read_text())
+              missing = set(coverage['missing'])
+              keep = set()
+              for lang, pages in records.items():
+                  for page, record in pages.items():
+                      audio = record.get('audio', '')
+                      if f'{lang}:{page}:audio' in missing:
+                          continue
+                      if re.fullmatch(r'generated/(?:de|en|fr)-\d{2}-[a-f0-9]{12}\.mp3', audio):
+                          keep.add(edition / audio)
+              for f in keep:
+                  if not f.is_file():
+                      raise RuntimeError(f'Current audio missing: {f}')
+              removed = 0
+              for f in generated.glob('*.mp3'):
+                  if f not in keep:
+                      removed += f.stat().st_size
+                      f.unlink()
+              cache = generated / 'segments.json'
+              if cache.is_file():
+                  removed += cache.stat().st_size
+                  cache.unlink()
+              print(f'{edition}: {len(keep)} current audio files; removed {removed / 1e6:.1f} MB from deployment copy only')
+          total = sum(f.stat().st_size for f in site.rglob('*') if f.is_file())
+          print(f'Publication size before packaging: {total / 1e6:.1f} MB')
+          PY
+          du -h --max-depth=2 site | sort -h | tail -20
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

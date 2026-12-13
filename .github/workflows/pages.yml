@@ -33,11 +33,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Strukturübersetzung offline testen
@@ -47,7 +47,7 @@ jobs:
       - name: Entwurfsbranch ermitteln
         id: draft
         run: echo "branch=$(python -c 'import json; print(json.load(open("versions.json"))["branch"])')" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         if: inputs.ai_target != 'published'
         with:
           ref: ${{ steps.draft.outputs.branch }}
@@ -91,13 +91,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: PDF und Audio-Werkzeuge installieren
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg fonts-crosextra-carlito
@@ -140,7 +140,7 @@ jobs:
           if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
             echo "branch=$branch" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         if: steps.draft.outputs.branch != ''
         with:
           ref: ${{ steps.draft.outputs.branch }}
@@ -163,15 +163,17 @@ jobs:
           GDI_EDITION=draft GDI_SOURCE_COMMIT=$(git rev-parse HEAD) python build.py --published-pdfs --output ../site/entwurf/index.html
           python generate_pdfs.py --out ../site/entwurf
           test -s ../site/entwurf/Entwurf.pdf
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+          include-hidden-files: true
   deploy:
     needs: build
+    if: always() && !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

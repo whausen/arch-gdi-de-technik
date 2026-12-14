@@ -196,6 +196,34 @@ jobs:
                   removed += cache.stat().st_size
                   cache.unlink()
               print(f'{edition}: {len(keep)} current audio files; removed {removed / 1e6:.1f} MB from deployment copy only')
+          # Share byte-identical audio between editions without changing archive manifests.
+          import hashlib
+          draft = site / 'entwurf'
+          shared = 0
+          saved = 0
+          def digest_file(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+          if (draft / 'index.html').is_file():
+              html_path = draft / 'index.html'
+              html = html_path.read_text(encoding='utf-8')
+              for f in sorted((draft / 'generated').glob('*.mp3')):
+                  rel = 'generated/' + f.name
+                  original = site / rel
+                  if not original.is_file() or original.stat().st_size != f.stat().st_size:
+                      continue
+                  if digest_file(original) != digest_file(f):
+                      continue
+                  old = json.dumps(rel) + ': ' + json.dumps(rel)
+                  new = json.dumps(rel) + ': ' + json.dumps('../' + rel)
+                  if html.count(old) != 1:
+                      raise RuntimeError('Expected exactly one asset mapping: ' + rel)
+                  html = html.replace(old, new, 1)
+                  saved += f.stat().st_size
+                  shared += 1
+                  f.unlink()
+              html_path.write_text(html, encoding='utf-8')
+          print(f'Shared audio: {shared} files; saved {saved / 1e6:.1f} MB without re-encoding')
           total = sum(f.stat().st_size for f in site.rglob('*') if f.is_file())
           print(f'Publication size before packaging: {total / 1e6:.1f} MB')
           PY
